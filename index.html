@@ -1,0 +1,3429 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><title>Combined Project Source</title></head><body>
+<h1>Combined Source Export</h1>
+<p>This file contains all project source files concatenated for reference.</p>
+<hr><h2>metadata.json</h2><pre>{
+  &quot;name&quot;: &quot;Teen Marketing Planner&quot;,
+  &quot;description&quot;: &quot;An interactive, gamified marketing planning workbook designed for 11-year-olds preparing for business and entrepreneurship competitions.&quot;,
+  &quot;requestFramePermissions&quot;: [],
+  &quot;majorCapabilities&quot;: [&quot;MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API&quot;]
+}
+</pre>
+<hr><h2>src/types.ts</h2><pre>export interface TargetHero {
+  heroName: string;
+  heroAge: number; // e.g. 10 to 14
+  heroHobby: string;
+  heroPainPoint: string;
+  heroHangout: string;
+}
+
+export interface PositioningMadLibs {
+  targetHero: string;
+  problem: string;
+  competitor: string;
+  uniqueFeature: string;
+  brandValue: string;
+}
+
+export interface FourPsState {
+  productFeatures: string[];
+  productPackaging: string;
+  costToMake: number;
+  sellingPrice: number;
+  placesToSell: string[];
+  promoStrategies: string[];
+  promoChannels?: string[];
+}
+
+export interface MarketingPlanState {
+  id: string;
+  presetKey: string; // &#x27;glow_cupcake&#x27; | &#x27;eco_skateboard&#x27; | &#x27;pet_lingo&#x27; | &#x27;solar_backpack&#x27; | &#x27;custom&#x27;
+  productTitle: string;
+  productDescription: string;
+  segmentation: TargetHero;
+  positioning: PositioningMadLibs;
+  fourPs: FourPsState;
+  completedSteps: string[]; // e.g. &#x27;setup&#x27;, &#x27;segmentation&#x27;, &#x27;positioning&#x27;, &#x27;product&#x27;, &#x27;pricing&#x27;, &#x27;place&#x27;, &#x27;promotion&#x27;
+}
+
+export interface PresetBusiness {
+  key: string;
+  title: string;
+  emoji: string;
+  category: string;
+  description: string;
+  suggestedSegment: Partial&lt;TargetHero&gt;;
+  suggestedPositioning: Partial&lt;PositioningMadLibs&gt;;
+  suggestedFourPs: Partial&lt;FourPsState&gt;;
+}
+</pre>
+<hr><h2>src/data.ts</h2><pre>import { PresetBusiness } from &#x27;./types&#x27;;
+
+export const PRESETS: PresetBusiness[] = [
+  {
+    key: &#x27;smart_backpack&#x27;,
+    title: &#x27;Smart Power-Backpack&#x27;,
+    emoji: &#x27;🎒&#x27;,
+    category: &#x27;Tech &amp; Gear&#x27;,
+    description: &#x27;Sleek, splash-proof backpacks woven with durable solar threads that easily charge smartphones during outdoor play, featuring built-in wireless pockets and customizable scrolling LED pixel sheets.&#x27;,
+    suggestedSegment: {
+      heroName: &#x27;Tech-Savvy Tyler&#x27;,
+      heroAge: 13,
+      heroHobby: &#x27;Mobile gaming, gadget building, and skatepark meetups&#x27;,
+      heroPainPoint: &#x27;Devices constantly running low on battery power during after-school hangouts with zero outlets nearby&#x27;,
+      heroHangout: &#x27;Robotics labs, Discord chat servers, and backyard community parks&#x27;
+    },
+    suggestedPositioning: {
+      targetHero: &#x27;gadget-loving teenagers&#x27;,
+      problem: &#x27;devices draining battery right when they need to call home or coordinate with friends&#x27;,
+      competitor: &#x27;boring, heavy old-school nylon bookbags&#x27;,
+      uniqueFeature: &#x27;integrated comfortable solar wire fabrics and programmable glowing LED status grids&#x27;,
+      brandValue: &#x27;staying fully charged, secure, and looking futuristic wherever you walk&#x27;
+    },
+    suggestedFourPs: {
+      productFeatures: [&#x27;Flexible solar-thread weaver panels&#x27;, &#x27;Hidden anti-theft GPS locator pocket&#x27;, &#x27;Dynamic Bluetooth LED pixel panel&#x27;],
+      productPackaging: &#x27;Reusable heavy-duty cardboard tube cylinder&#x27;,
+      costToMake: 15.0,
+      sellingPrice: 49.0,
+      placesToSell: [&#x27;🎒 School catalog flyer&#x27;, &#x27;🏫 School Bake Sales &amp; Tuck Shop&#x27;, &#x27;Local weekend pop-up markets&#x27;, &#x27;Online youth electronics store&#x27;],
+      promoStrategies: [&#x27;🎥 Record a fun TikTok / Reel unboxing the solar thread&#x27;, &#x27;🎒 Distribute holographic stickers with product logos&#x27;, &#x27;🎟️ Launch Day Buy-1-Get-1 codes for early signups&#x27;],
+      promoChannels: [&#x27;📱 Instagram &amp; TikTok accounts&#x27;, &#x27;🏫 School lunchrooms &amp; hallways&#x27;, &#x27;🎮 Roblox, Fortnite &amp; Discord chat rooms&#x27;]
+    }
+  },
+  {
+    key: &#x27;smart_water_bottle&#x27;,
+    title: &#x27;HydroGlow Smart Bottle&#x27;,
+    emoji: &#x27;💧&#x27;,
+    category: &#x27;Fitness &amp; Smart Tech&#x27;,
+    description: &#x27;An insulated smart bottle that tracks teen sports hydration levels, alerts kids to sip water using beautiful custom glow rings, and self-cleans its interior using safe, integrated UV-light cells.&#x27;,
+    suggestedSegment: {
+      heroName: &#x27;Active Abby&#x27;,
+      heroAge: 12,
+      heroHobby: &#x27;Playing varsity soccer, street dancing, and editing sports clips&#x27;,
+      heroPainPoint: &#x27;Getting tired, dehydrated, or forgetful in the middle of long hot weekend soccer practice drills&#x27;,
+      heroHangout: &#x27;Municipal sports fields, health smoothie cafes, and dance studios&#x27;
+    },
+    suggestedPositioning: {
+      targetHero: &#x27;active student athletes&#x27;,
+      problem: &#x27;forgetting to stay hydrated during intense physical workouts&#x27;,
+      competitor: &#x27;generic plastic water flasks that get warm and smelly over time&#x27;,
+      uniqueFeature: &#x27;animated color-changing LED glow indicators and automatic UV cleaning filters&#x27;,
+      brandValue: &#x27;turning healthy hydration habits into an exciting game&#x27;
+    },
+    suggestedFourPs: {
+      productFeatures: [&#x27;LED hydration reminder glow rings&#x27;, &#x27;Self-cleaning UV-C sensor cap&#x27;, &#x27;Double-wall cooling insulation steel&#x27;],
+      productPackaging: &#x27;Biodegradable bamboo canister wrapped in natural fibers&#x27;,
+      costToMake: 8.0,
+      sellingPrice: 24.5,
+      placesToSell: [&#x27;🎁 Pop-up Stands at Sports Parks&#x27;, &#x27;Local youth athletic centers&#x27;, &#x27;E-commerce web store&#x27;],
+      promoStrategies: [&#x27;🎥 Record a fun TikTok / Reel showing the self-cleaning light&#x27;, &#x27;🎁 Give free trials to classmates to build social proof&#x27;, &#x27;🎤 Presentation pitch during recess describing hydration hacks&#x27;],
+      promoChannels: [&#x27;🏫 School lunchrooms &amp; hallways&#x27;, &#x27;📱 Instagram &amp; TikTok accounts&#x27;, &#x27;🎪 Local hobby shops &amp; market pin-boards&#x27;]
+    }
+  },
+  {
+    key: &#x27;sport_shoes&#x27;,
+    title: &#x27;AeroStride Smart Trainer Shoes&#x27;,
+    emoji: &#x27;👟&#x27;,
+    category: &#x27;Athletic Gear&#x27;,
+    description: &#x27;High-traction training running shoes fitted with built-in insoles containing pressure sensors that correct track posture, self-tensioning smart laces, and high-impact orthopedic foam.&#x27;,
+    suggestedSegment: {
+      heroName: &#x27;Track Star Tristan&#x27;,
+      heroAge: 14,
+      heroHobby: &#x27;Running track sprints, playing backyard basketball, and learning fitness routines&#x27;,
+      heroPainPoint: &#x27;Suffering from sore joints and poor running landing form using cheap, heavy sneakers&#x27;,
+      heroHangout: &#x27;School field lanes, public basketball courts, and track gym galleries&#x27;
+    },
+    suggestedPositioning: {
+      targetHero: &#x27;hardworking junior high athletics runners&#x27;,
+      problem: &#x27;posture misalignment and heavy impact stress from common non-supportive athletic sneakers&#x27;,
+      competitor: &#x27;expensive classic lifestyle sneakers designed only for looks but lacking running feedback&#x27;,
+      uniqueFeature: &#x27;smart-insoles measuring and correction landing angles through connected Bluetooth audio charts&#x27;,
+      brandValue: &#x27;improving individual athletic speeds while protecting developing joints&#x27;
+    },
+    suggestedFourPs: {
+      productFeatures: [&#x27;In-sole gait and impact motion sensors&#x27;, &#x27;Auto-fitting self-tightening adaptive laces&#x27;, &#x27;Ultra-absorbing air-cushion cellular soles&#x27;],
+      productPackaging: &#x27;Transformable cardboard shoebox that flat-packs into an agility fitness ladder&#x27;,
+      costToMake: 25.0,
+      sellingPrice: 79.5,
+      placesToSell: [&#x27;Local teenage sports clubhouses&#x27;, &#x27;Track-and-field junior expos&#x27;, &#x27;Direct team-order catalog sheets&#x27;],
+      promoStrategies: [&#x27;🎤 Presentation pitch during recess detailing smart stats&#x27;, &#x27;🎟️ Launch Day Buy-1-Get-1 codes for school team runners&#x27;, &#x27;🎒 Distribute holographic stickers for laptop boards&#x27;],
+      promoChannels: [&#x27;🏫 School lunchrooms &amp; hallways&#x27;, &#x27;📱 Instagram &amp; TikTok accounts&#x27;, &#x27;🎮 Roblox, Fortnite &amp; Discord chat rooms&#x27;]
+    }
+  },
+  {
+    key: &#x27;smart_lunchbox&#x27;,
+    title: &#x27;BentoByte Smart Lunchbox&#x27;,
+    emoji: &#x27;🍱&#x27;,
+    category: &#x27;School Gear &amp; Food Tech&#x27;,
+    description: &#x27;An premium electronic smart lunchbox split into separate auto-heating and active-chilling compartments, secured with magnetic spill-proof lids and an integrated allergen hazard scanner.&#x27;,
+    suggestedSegment: {
+      heroName: &#x27;Safety-First Alex&#x27;,
+      heroAge: 11,
+      heroHobby: &#x27;Science club experiments, gourmet baking, and inventing gadgets&#x27;,
+      heroPainPoint: &#x27;Lukewarm soggy lunch meals and constant worry about accidental dairy or peanut allergen touch-crosses in the cafeteria&#x27;,
+      heroHangout: &#x27;Robotics labs, school lunch halls, and family baking channels&#x27;
+    },
+    suggestedPositioning: {
+      targetHero: &#x27;school children desiring hot, safe food&#x27;,
+      problem: &#x27;soggy packed food losing temperature and cafeteria tables being cross-contaminated&#x27;,
+      competitor: &#x27;flimsy plastic food boxes and leaking insulated canvas bags&#x27;,
+      uniqueFeature: &#x27;individual hot-to-cold thermal zones coupled with barcode scanner safety notifications&#x27;,
+      brandValue: &#x27;making school lunches completely stress-free, steaming fresh, and fun&#x27;
+    },
+    suggestedFourPs: {
+      productFeatures: [&#x27;Dual zone thermo-controlled electric plates&#x27;, &#x27;Instant barcode allergen indicator screen&#x27;, &#x27;Spill-resistant double-click magnetic seal&#x27;],
+      productPackaging: &#x27;Edible, compostable organic packaging wrapping containing flowery seeds&#x27;,
+      costToMake: 10.0,
+      sellingPrice: 29.5,
+      placesToSell: [&#x27;🏫 School Bake Sales &amp; Tuck Shop&#x27;, &#x27;🎒 School catalog flyer&#x27;, &#x27;Parent parenting forums and blogs&#x27;],
+      promoStrategies: [&#x27;🎥 Record a fun TikTok / Reel with a steaming-fresh meal reveal&#x27;, &#x27;🎁 Give free trials to classmates in the STEM club&#x27;, &#x27;🎟️ Launch Day Buy-1-Get-1 codes for parent blogs&#x27;],
+      promoChannels: [&#x27;🏫 School lunchrooms &amp; hallways&#x27;, &#x27;📱 Instagram &amp; TikTok accounts&#x27;, &#x27;🎪 Local hobby shops &amp; market pin-boards&#x27;]
+    }
+  }
+];
+
+export const ALL_STEP_KEYS = [
+  &#x27;setup&#x27;,
+  &#x27;segmentation&#x27;,
+  &#x27;positioning&#x27;,
+  &#x27;product&#x27;,
+  &#x27;pricing&#x27;,
+  &#x27;place&#x27;,
+  &#x27;promotion&#x27;,
+  &#x27;poster&#x27;
+];
+
+export const BADGES = [
+  {
+    id: &#x27;badge_segmentation&#x27;,
+    title: &#x27;Audience Detective&#x27;,
+    description: &#x27;Discovered who your prime customer is and created an incredible Target Hero Profile Card!&#x27;,
+    emoji: &#x27;🔍&#x27;,
+    unlockedBy: &#x27;segmentation&#x27;
+  },
+  {
+    id: &#x27;badge_positioning&#x27;,
+    title: &#x27;Secret Sauce Finder&#x27;,
+    description: &#x27;Completed the Positioning Mad Libs formula and set your business apart from heavy rivals!&#x27;,
+    emoji: &#x27;🍯&#x27;,
+    unlockedBy: &#x27;positioning&#x27;
+  },
+  {
+    id: &#x27;badge_product&#x27;,
+    title: &#x27;Master Craftsman&#x27;,
+    description: &#x27;Defined the unique features, traits, and gorgeous packaging of your product!&#x27;,
+    emoji: &#x27;🛠️&#x27;,
+    unlockedBy: &#x27;product&#x27;
+  },
+  {
+    id: &#x27;badge_pricing&#x27;,
+    title: &#x27;Pricing Architect&#x27;,
+    description: &#x27;Completed the Profit Math Lab, analyzed the margins, and launched the final prices!&#x27;,
+    emoji: &#x27;💰&#x27;,
+    unlockedBy: &#x27;pricing&#x27;
+  },
+  {
+    id: &#x27;badge_market_mix&#x27;,
+    title: &#x27;Marketing Champion&#x27;,
+    description: &#x27;Finalized the Place and Promotion channels to lock down a masterful 4Ps strategy!&#x27;,
+    emoji: &#x27;📣&#x27;,
+    unlockedBy: &#x27;promotion&#x27;
+  }
+];
+</pre>
+<hr><h2>src/components/ProgressDashboard.tsx</h2><pre>import React from &#x27;react&#x27;;
+import { BADGES } from &#x27;../data&#x27;;
+import { Award, Trophy, Sparkles } from &#x27;lucide-react&#x27;;
+import { motion } from &#x27;motion/react&#x27;;
+
+interface ProgressProps {
+  completedSteps: string[];
+  productTitle: string;
+  presetEmoji: string;
+  onGoToStep: (step: string) =&gt; void;
+  activeStep: string;
+}
+
+export default function ProgressDashboard({
+  completedSteps,
+  productTitle,
+  presetEmoji,
+  onGoToStep,
+  activeStep,
+}: ProgressProps) {
+  const stepsList = [
+    { key: &#x27;setup&#x27;, label: &#x27;1. Build Idea&#x27; },
+    { key: &#x27;segmentation&#x27;, label: &#x27;2. Select Hero&#x27; },
+    { key: &#x27;positioning&#x27;, label: &#x27;3. Find Secret&#x27; },
+    { key: &#x27;product&#x27;, label: &#x27;4. Product (P1)&#x27; },
+    { key: &#x27;pricing&#x27;, label: &#x27;5. Price (P2)&#x27; },
+    { key: &#x27;place&#x27;, label: &#x27;6. Place (P3)&#x27; },
+    { key: &#x27;promotion&#x27;, label: &#x27;7. Promo (P4)&#x27; },
+    { key: &#x27;poster&#x27;, label: &#x27;8. Poster ✨&#x27; },
+  ];
+
+  // Calculate Rank
+  const doneCount = completedSteps.filter(s =&gt; s !== &#x27;setup&#x27;).length || 0;
+  let rank = &#x27;🟢 Marketing Novice&#x27;;
+  let levelColor = &#x27;text-emerald-500 bg-emerald-50&#x27;;
+  let badgeBorder = &#x27;border-emerald-200&#x27;;
+
+  if (doneCount &gt;= 5) {
+    rank = &#x27;👑 Chief Marketing Officer (CMO)&#x27;;
+    levelColor = &#x27;text-amber-600 bg-amber-50 font-bold&#x27;;
+    badgeBorder = &#x27;border-amber-300&#x27;;
+  } else if (doneCount &gt;= 3) {
+    rank = &#x27;⚡ Strategy Specialist&#x27;;
+    levelColor = &#x27;text-cyan-600 bg-cyan-50&#x27;;
+    badgeBorder = &#x27;border-cyan-200&#x27;;
+  } else if (doneCount &gt;= 1) {
+    rank = &#x27;🎨 Creative Consultant&#x27;;
+    levelColor = &#x27;text-purple-600 bg-purple-50&#x27;;
+    badgeBorder = &#x27;border-purple-200&#x27;;
+  }
+
+  const progressPercent = Math.round((completedSteps.length / stepsList.length) * 100);
+
+  return (
+    &lt;div className=&quot;glass-card rounded-3xl border border-white/60 shadow-xl p-5 md:p-6 mb-8 transition-all duration-300&quot;&gt;
+      {/* Upper metrics */}
+      &lt;div className=&quot;flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-dashed border-indigo-200/40 pb-5&quot;&gt;
+        &lt;div&gt;
+          &lt;span className=&quot;text-[10px] font-black uppercase tracking-widest text-[#4f46e5]/70 bg-indigo-500/10 px-2 py-0.5 rounded-md&quot;&gt;ACTIVE CAMPAIGN&lt;/span&gt;
+          &lt;h2 className=&quot;text-xl md:text-2xl font-extrabold text-slate-850 flex items-center gap-2 mt-1.5 font-display&quot;&gt;
+            &lt;span role=&quot;img&quot; aria-label=&quot;Product logo&quot; className=&quot;text-2xl bounce-animation&quot;&gt;{presetEmoji || &#x27;💼&#x27;}&lt;/span&gt;
+            {productTitle || &#x27;Untamed Starter Idea&#x27;}
+          &lt;/h2&gt;
+        &lt;/div&gt;
+
+        {/* Level Rank Badge */}
+        &lt;div className={`px-4 py-2 rounded-2xl border ${badgeBorder} ${levelColor} flex items-center gap-2 text-xs md:text-sm shadow-sm font-bold hover:scale-105 transition-transform`}&gt;
+          &lt;Trophy className=&quot;w-4 h-4&quot; /&gt;
+          &lt;span&gt;Rank: {rank}&lt;/span&gt;
+          &lt;Sparkles className=&quot;w-3.5 h-3.5 animate-pulse text-amber-500&quot; /&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      {/* Steps Progress Map */}
+      &lt;div className=&quot;mt-5&quot;&gt;
+        &lt;div className=&quot;flex justify-between items-center mb-2.5&quot;&gt;
+          &lt;div className=&quot;flex items-center gap-1.5&quot;&gt;
+            &lt;Award className=&quot;w-5 h-5 text-indigo-500&quot; /&gt;
+            &lt;span className=&quot;text-sm font-extrabold text-slate-700&quot;&gt;Adventure Map Progress:&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;span className=&quot;text-sm font-black text-indigo-700 bg-white/80 border border-indigo-100 px-2.5 py-0.5 rounded-full shadow-xs&quot;&gt;{progressPercent}%&lt;/span&gt;
+        &lt;/div&gt;
+
+        &lt;div className=&quot;w-full bg-white/30 border border-white/40 h-3.5 rounded-full overflow-hidden mb-5 p-0.5&quot;&gt;
+          &lt;motion.div
+            className=&quot;bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 h-full rounded-full&quot;
+            initial={{ width: 0 }}
+            animate={{ width: `${progressPercent}%` }}
+            transition={{ duration: 0.5 }}
+          /&gt;
+        &lt;/div&gt;
+
+        {/* Step Links Buttons */}
+        &lt;div className=&quot;grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2&quot;&gt;
+          {stepsList.map((step) =&gt; {
+            const isCompleted = completedSteps.includes(step.key);
+            const isActive = activeStep === step.key;
+
+            return (
+              &lt;button
+                key={step.key}
+                id={`btn-step-${step.key}`}
+                onClick={() =&gt; onGoToStep(step.key)}
+                className={`relative py-2.5 px-3 rounded-xl text-[11px] font-black text-center border transition-all overflow-hidden cursor-pointer ${
+                  isActive
+                    ? &#x27;bg-indigo-600 border-indigo-500 text-white shadow-sm transform scale-[1.03]&#x27;
+                    : isCompleted
+                    ? &#x27;bg-white/70 border-indigo-200 text-indigo-700 hover:bg-white/95&#x27;
+                    : &#x27;bg-white/20 border-white/30 text-slate-500 hover:bg-white/40&#x27;
+                }`}
+              &gt;
+                {/* Visual marker */}
+                {isCompleted &amp;&amp; !isActive &amp;&amp; (
+                  &lt;span className=&quot;absolute top-1 right-1 w-2 h-2 rounded-full bg-emerald-500 animate-pulse&quot; /&gt;
+                )}
+                {step.label}
+              &lt;/button&gt;
+            );
+          })}
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      {/* Collectible Badges Rack */}
+      &lt;div className=&quot;mt-6 border-t border-indigo-200/40 pt-5&quot;&gt;
+        &lt;h3 className=&quot;text-xs font-black text-slate-400 uppercase tracking-widest mb-3 flex items-center gap-1.5&quot;&gt;
+          🏆 COLLECTIBLE STAR BADGES ({completedSteps.filter(s =&gt; s !== &#x27;setup&#x27;).length - 1 &lt; 0 ? 0 : completedSteps.filter(s =&gt; s !== &#x27;setup&#x27;).length - 1} / 5 unlocked)
+        &lt;/h3&gt;
+        &lt;div className=&quot;flex flex-wrap gap-4&quot;&gt;
+          {BADGES.map((b) =&gt; {
+            const isUnlocked = completedSteps.includes(b.unlockedBy);
+
+            return (
+              &lt;div
+                key={b.id}
+                id={`badge-card-${b.id}`}
+                className={`flex items-center gap-3 px-4 py-2.5 rounded-2xl border transition-all duration-300 max-w-sm ${
+                  isUnlocked
+                    ? &#x27;bg-white/80 border-amber-200 text-amber-950 shadow-sm scale-100&#x27;
+                    : &#x27;bg-white/25 border-white/20 text-slate-400 opacity-60&#x27;
+                }`}
+              &gt;
+                &lt;div
+                  className={`text-2xl p-1 rounded-xl flex items-center justify-center ${
+                    isUnlocked ? &#x27;bg-amber-100 border border-amber-200 animate-bounce&#x27; : &#x27;bg-white/20 border border-white/10 grayscale&#x27;
+                  }`}
+                &gt;
+                  {b.emoji}
+                &lt;/div&gt;
+                &lt;div className=&quot;flex-1 min-w-[120px]&quot;&gt;
+                  &lt;p className={`text-xs font-black ${isUnlocked ? &#x27;text-amber-800&#x27; : &#x27;text-slate-500&#x27;}`}&gt;
+                    {b.title}
+                  &lt;/p&gt;
+                  &lt;p className=&quot;text-[10px] leading-tight text-slate-400 font-bold&quot;&gt;
+                    {isUnlocked ? b.description : `Complete step to unlock!`}
+                  &lt;/p&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+            );
+          })}
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+</pre>
+<hr><h2>src/components/TargetHeroModule.tsx</h2><pre>import React, { useState, useEffect } from &#x27;react&#x27;;
+import { TargetHero, PresetBusiness } from &#x27;../types&#x27;;
+import { UserCheck, Sparkles, Smile, MessageCircle, Heart, Search } from &#x27;lucide-react&#x27;;
+import { motion, AnimatePresence } from &#x27;motion/react&#x27;;
+
+interface TargetHeroProps {
+  initialData: TargetHero;
+  preset: PresetBusiness | undefined;
+  onSave: (data: TargetHero) =&gt; void;
+  onNext: () =&gt; void;
+}
+
+export default function TargetHeroModule({
+  initialData,
+  preset,
+  onSave,
+  onNext,
+}: TargetHeroProps) {
+  const [formData, setFormData] = useState&lt;TargetHero&gt;({ ...initialData });
+  const [showHelper, setShowHelper] = useState(false);
+
+  // Auto-load template helper guide if empty
+  useEffect(() =&gt; {
+    if (!formData.heroName &amp;&amp; !formData.heroHobby &amp;&amp; preset?.suggestedSegment) {
+      // Don&#x27;t auto-overwrite, but make preset options clickable
+    }
+  }, [preset, formData]);
+
+  const handleApplyPresetSegment = () =&gt; {
+    if (preset?.suggestedSegment) {
+      const suggested = preset.suggestedSegment;
+      const updated = {
+        heroName: suggested.heroName || &#x27;&#x27;,
+        heroAge: suggested.heroAge || 12,
+        heroHobby: suggested.heroHobby || &#x27;&#x27;,
+        heroPainPoint: suggested.heroPainPoint || &#x27;&#x27;,
+        heroHangout: suggested.heroHangout || &#x27;&#x27;,
+      };
+      setFormData(updated);
+      onSave(updated);
+      setShowHelper(true);
+      setTimeout(() =&gt; setShowHelper(false), 2000);
+    }
+  };
+
+  const handleFieldChange = (field: keyof TargetHero, value: string | number) =&gt; {
+    const updated = { ...formData, [field]: value };
+    setFormData(updated);
+    onSave(updated); // Sync data on change
+  };
+
+  // Calculate matching target rating
+  const calculateCompleteness = () =&gt; {
+    let score = 0;
+    if (formData.heroName.length &gt; 2) score += 20;
+    if (formData.heroAge &gt;= 9 &amp;&amp; formData.heroAge &lt;= 16) score += 20;
+    if (formData.heroHobby.length &gt; 5) score += 20;
+    if (formData.heroPainPoint.length &gt; 8) score += 20;
+    if (formData.heroHangout.length &gt; 4) score += 20;
+    return score;
+  };
+
+  const score = calculateCompleteness();
+  let scoreText = &#x27;Detective Intern 🔍&#x27;;
+  let scoreColor = &#x27;bg-slate-200 text-slate-700&#x27;;
+  if (score === 100) {
+    scoreText = &#x27;Master Profiler 👑&#x27;;
+    scoreColor = &#x27;bg-emerald-500 text-white&#x27;;
+  } else if (score &gt;= 60) {
+    scoreText = &#x27;Super Segmenter ⚡&#x27;;
+    scoreColor = &#x27;bg-indigo-500 text-white&#x27;;
+  } else if (score &gt;= 20) {
+    scoreText = &#x27;Junior Scout 🌱&#x27;;
+    scoreColor = &#x27;bg-amber-500 text-white&#x27;;
+  }
+
+  return (
+    &lt;div className=&quot;grid grid-cols-1 lg:grid-cols-12 gap-8&quot;&gt;
+      {/* Worksheet Inputs */}
+      &lt;div className=&quot;lg:col-span-7 glass-card rounded-3xl border border-white/65 p-6 shadow-md relative z-10&quot;&gt;
+        &lt;div className=&quot;flex justify-between items-start mb-6&quot;&gt;
+          &lt;div&gt;
+            &lt;span className=&quot;text-[10px] font-black text-indigo-700 bg-indigo-500/10 px-2.5 py-1 rounded-full uppercase tracking-wider border border-indigo-500/10&quot;&gt;
+              Practice 1: Target Market
+            &lt;/span&gt;
+            &lt;h3 className=&quot;text-2xl font-extrabold text-slate-850 mt-2 flex items-center gap-2 font-display&quot;&gt;
+              &lt;UserCheck className=&quot;w-6 h-6 text-indigo-600&quot; /&gt;
+              Build a &quot;Target Hero&quot; Profile
+            &lt;/h3&gt;
+            &lt;p className=&quot;text-xs text-slate-500 mt-1 font-medium leading-relaxed&quot;&gt;
+              You cannot sell your product to &quot;everyone on Earth!&quot; Let&#x27;s focus on one specific person
+              who will absolutely &lt;strong&gt;love&lt;/strong&gt; your product. We call them your &quot;Target Hero.&quot;
+            &lt;/p&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        {/* Preset suggestion chip */}
+        {preset?.suggestedSegment &amp;&amp; (
+          &lt;div className=&quot;bg-amber-500/5 border border-amber-300/40 rounded-2xl p-4 mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3&quot;&gt;
+            &lt;div&gt;
+              &lt;p className=&quot;text-xs font-black text-amber-900 flex items-center gap-1&quot;&gt;
+                &lt;Sparkles className=&quot;w-4 h-4 text-amber-500 animate-spin&quot; /&gt; Need a training wheel suggestion?
+              &lt;/p&gt;
+              &lt;p className=&quot;text-[11px] text-slate-500 mt-0.5 font-semibold&quot;&gt;
+                We can load a smart starting Target Hero tailored to your{&#x27; &#x27;}
+                &lt;strong&gt;{preset.title}&lt;/strong&gt; plan.
+              &lt;/p&gt;
+            &lt;/div&gt;
+            &lt;button
+              id=&quot;btn-apply-suggestion&quot;
+              onClick={handleApplyPresetSegment}
+              className=&quot;bg-amber-500 hover:bg-amber-600 active:scale-95 text-white font-black text-xs px-3.5 py-2 rounded-xl transition-all shadow-sm cursor-pointer&quot;
+            &gt;
+              Autofill My Hero 🪄
+            &lt;/button&gt;
+          &lt;/div&gt;
+        )}
+
+        &lt;div className=&quot;space-y-4&quot;&gt;
+          {/* Question 1: Name */}
+          &lt;div&gt;
+            &lt;label className=&quot;block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5&quot;&gt;
+              1. What is your Target Hero&#x27;s Name? (Give them a catchy name!)
+            &lt;/label&gt;
+            &lt;input
+              id=&quot;input-hero-name&quot;
+              type=&quot;text&quot;
+              value={formData.heroName}
+              onChange={(e) =&gt; handleFieldChange(&#x27;heroName&#x27;, e.target.value)}
+              placeholder=&quot;e.g. Skater Stella or Gaming Gabe&quot;
+              className=&quot;w-full glass-input focus:bg-white/85 rounded-xl px-4 py-2.5 text-sm font-semibold outline-hidden transition-all text-slate-850&quot;
+            /&gt;
+          &lt;/div&gt;
+
+          {/* Question 2: Age with visual slider */}
+          &lt;div&gt;
+            &lt;div className=&quot;flex justify-between items-center mb-1&quot;&gt;
+              &lt;label className=&quot;block text-xs font-bold text-slate-500 uppercase tracking-wider&quot;&gt;
+                2. How old are they? (Choose between 8 to 18 years old)
+              &lt;/label&gt;
+              &lt;span className=&quot;text-xs font-black text-indigo-700 bg-white border border-indigo-100 px-2.5 py-1 rounded-lg&quot;&gt;
+                {formData.heroAge} years old
+              &lt;/span&gt;
+            &lt;/div&gt;
+            &lt;input
+              id=&quot;input-hero-age&quot;
+              type=&quot;range&quot;
+              min=&quot;8&quot;
+              max=&quot;18&quot;
+              value={formData.heroAge}
+              onChange={(e) =&gt; handleFieldChange(&#x27;heroAge&#x27;, parseInt(e.target.value))}
+              className=&quot;w-full accent-indigo-500 h-2 bg-white rounded-full cursor-pointer border border-slate-200&quot;
+            /&gt;
+          &lt;/div&gt;
+
+          {/* Question 3: Hobby */}
+          &lt;div&gt;
+            &lt;label className=&quot;block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5&quot;&gt;
+              3. What is their favorite hobby? (What makes them smile?)
+            &lt;/label&gt;
+            &lt;input
+              id=&quot;input-hero-hobby&quot;
+              type=&quot;text&quot;
+              value={formData.heroHobby}
+              onChange={(e) =&gt; handleFieldChange(&#x27;heroHobby&#x27;, e.target.value)}
+              placeholder=&quot;e.g. Recording TikTok dances, practicing ollies, playing Roblox with pals&quot;
+              className=&quot;w-full glass-input focus:bg-white/85 rounded-xl px-4 py-2.5 text-sm font-semibold outline-hidden transition-all text-slate-850&quot;
+            /&gt;
+          &lt;/div&gt;
+
+          {/* Question 4: Pain Point */}
+          &lt;div&gt;
+            &lt;label className=&quot;block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5&quot;&gt;
+              4. What is their biggest struggle or super-annoyance? (Your secret business target!)
+            &lt;/label&gt;
+            &lt;textarea
+              id=&quot;input-hero-painpoint&quot;
+              rows={2}
+              value={formData.heroPainPoint}
+              onChange={(e) =&gt; handleFieldChange(&#x27;heroPainPoint&#x27;, e.target.value)}
+              placeholder=&quot;e.g. Their phone battery always dies during soccer practice, or they want cool shoes but skate brands are too expensive&quot;
+              className=&quot;w-full glass-input focus:bg-white/85 rounded-xl px-4 py-2.5 text-sm font-semibold outline-hidden transition-all text-slate-850 resize-none&quot;
+            /&gt;
+          &lt;/div&gt;
+
+          {/* Question 5: Hangout Spot */}
+          &lt;div&gt;
+            &lt;label className=&quot;block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5&quot;&gt;
+              5. Where do they spend most of their free time? (So we can advertise there!)
+            &lt;/label&gt;
+            &lt;input
+              id=&quot;input-hero-hangout&quot;
+              type=&quot;text&quot;
+              value={formData.heroHangout}
+              onChange={(e) =&gt; handleFieldChange(&#x27;heroHangout&#x27;, e.target.value)}
+              placeholder=&quot;e.g. YouTube shorts, the school local outdoor basketball park, family game nights&quot;
+              className=&quot;w-full glass-input focus:bg-white/85 rounded-xl px-4 py-2.5 text-sm font-semibold outline-hidden transition-all text-slate-850&quot;
+            /&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        {/* Done / lock in button */}
+        &lt;div className=&quot;flex justify-end gap-3 border-t border-indigo-200/40 pt-5 mt-6&quot;&gt;
+          &lt;button
+            id=&quot;btn-save-hero&quot;
+            onClick={onNext}
+            disabled={score &lt; 40}
+            className={`w-full sm:w-auto font-black text-sm px-6 py-3 rounded-2xl flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer ${
+              score &gt;= 40
+                ? &#x27;bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-700 hover:to-indigo-800 text-white&#x27;
+                : &#x27;bg-white/30 text-slate-400 cursor-not-allowed border border-white/20&#x27;
+            }`}
+          &gt;
+            Lock-In Target Hero Profile 🏆
+          &lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      {/* Hero Card Visual Board */}
+      &lt;div className=&quot;lg:col-span-5 flex flex-col gap-6 relative z-10&quot;&gt;
+        {/* Profile completeness status widget */}
+        &lt;div className=&quot;bg-slate-950/80 backdrop-blur-md text-white rounded-3xl p-5 border border-white/10 shadow-md&quot;&gt;
+          &lt;div className=&quot;flex justify-between items-center mb-2&quot;&gt;
+            &lt;span className=&quot;text-[10px] font-black text-indigo-400 uppercase tracking-widest font-mono&quot;&gt;
+              Profile Match Level
+            &lt;/span&gt;
+            &lt;span className={`text-[10px] font-black px-2 py-0.5 rounded-full ${scoreColor} shadow-sm uppercase font-mono`}&gt;
+              {scoreText}
+            &lt;/span&gt;
+          &lt;/div&gt;
+          &lt;div className=&quot;h-3 bg-white/10 rounded-full overflow-hidden mt-3 p-0.5&quot;&gt;
+            &lt;div
+              className=&quot;bg-linear-to-r from-pink-500 through-purple-500 to-indigo-500 h-full rounded-full transition-all duration-500&quot;
+              style={{ width: `${score}%` }}
+            /&gt;
+          &lt;/div&gt;
+          &lt;p className=&quot;text-xs text-slate-400 mt-2.5 leading-relaxed font-bold&quot;&gt;
+            {score === 100
+              ? &#x27;Awesome job! You have filled out every crucial piece to know your hero perfectly.&#x27;
+              : score &gt;= 60
+              ? &#x27;Excellent progress! Your profile allows you to design a great strategy.&#x27;
+              : &#x27;Keep writing details! Specific details about your Hero make your marketing much more effective.&#x27;}
+          &lt;/p&gt;
+        &lt;/div&gt;
+
+        {/* Display The Interactive Hero ID card */}
+        &lt;div className=&quot;relative bg-gradient-to-br from-indigo-500 via-purple-600 to-pink-500 rounded-3xl p-[1.5px] shadow-lg overflow-hidden&quot;&gt;
+          {/* Neon scan-line glow border effect */}
+          &lt;div className=&quot;absolute top-0 left-0 w-full h-1.5 bg-white/20 animate-pulse&quot; /&gt;
+
+          &lt;div className=&quot;bg-slate-950/70 backdrop-blur-lg text-white p-5 md:p-6 rounded-[22px] min-h-[380px] flex flex-col justify-between&quot;&gt;
+            {/* Header of the ID Card */}
+            &lt;div className=&quot;flex justify-between items-center border-b border-white/10 pb-4&quot;&gt;
+              &lt;div&gt;
+                &lt;span className=&quot;text-[9px] font-bold tracking-widest text-indigo-400 uppercase block font-mono&quot;&gt;
+                  CUST_TARGET_SYSTEM_v1.0
+                &lt;/span&gt;
+                &lt;span className=&quot;text-sm font-black text-white tracking-tight uppercase font-display&quot;&gt;
+                  Target Hero Dossier
+                &lt;/span&gt;
+              &lt;/div&gt;
+              &lt;div className=&quot;bg-indigo-500/20 text-indigo-300 font-bold text-[10px] uppercase border border-indigo-500/30 px-2 py-0.5 rounded-md font-mono&quot;&gt;
+                Verified Customer
+              &lt;/div&gt;
+            &lt;/div&gt;
+
+            {/* Profile body content */}
+            &lt;div className=&quot;my-5 flex flex-col sm:flex-row gap-5 items-center sm:items-start text-center sm:text-left&quot;&gt;
+              {/* Dynamic Avatar box based on inputs */}
+              &lt;div className=&quot;relative group&quot;&gt;
+                &lt;div className=&quot;w-20 h-20 bg-linear-to-br from-indigo-500/40 to-pink-500/40 rounded-2xl border border-white/20 flex flex-col items-center justify-center p-1 overflow-hidden&quot;&gt;
+                  {formData.heroName ? (
+                    &lt;div className=&quot;text-4xl text-center&quot;&gt;
+                      {formData.heroAge &lt;= 11 ? &#x27;👦&#x27; : formData.heroAge &lt;= 14 ? &#x27;🧑&#x27; : &#x27;👨&#x27;}
+                    &lt;/div&gt;
+                  ) : (
+                    &lt;div className=&quot;text-3xl text-slate-500 animate-pulse&quot;&gt;👤&lt;/div&gt;
+                  )}
+                &lt;/div&gt;
+                {/* Visual camera overlay marker */}
+                &lt;div className=&quot;absolute -bottom-1 -right-1 bg-indigo-500 text-white px-2 py-0.5 rounded-full text-[8px] font-black uppercase text-center border border-slate-950&quot;&gt;
+                  ID
+                &lt;/div&gt;
+              &lt;/div&gt;
+
+              {/* Data listing of the customer */}
+              &lt;div className=&quot;flex-1 space-y-3&quot;&gt;
+                &lt;div&gt;
+                  &lt;h4 className=&quot;text-[9px] text-slate-500 font-bold uppercase tracking-widest m-0 font-mono&quot;&gt;Name&lt;/h4&gt;
+                  &lt;p className=&quot;text-lg font-extrabold text-white mt-0.5 font-display&quot;&gt;
+                    {formData.heroName || &lt;span className=&quot;text-slate-700 italic&quot;&gt;Insert catchy name...&lt;/span&gt;}
+                  &lt;/p&gt;
+                &lt;/div&gt;
+
+                &lt;div&gt;
+                  &lt;h4 className=&quot;text-[9px] text-slate-500 font-bold uppercase tracking-widest m-0 font-mono&quot;&gt;Age Group&lt;/h4&gt;
+                  &lt;p className=&quot;text-sm font-bold text-indigo-200 mt-0.5&quot;&gt;
+                    {formData.heroAge} years old (Tweens / Generation Alpha)
+                  &lt;/p&gt;
+                &lt;/div&gt;
+
+                &lt;div&gt;
+                  &lt;h4 className=&quot;text-[9px] text-slate-500 font-bold uppercase tracking-widest m-0 font-mono&quot;&gt;Favorite Hobby&lt;/h4&gt;
+                  &lt;p className=&quot;text-xs font-semibold text-pink-200 leading-tight mt-0.5&quot;&gt;
+                    {formData.heroHobby || &lt;span className=&quot;text-slate-700 italic&quot;&gt;Enter cool pastime...&lt;/span&gt;}
+                  &lt;/p&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+
+            {/* Pain Point card banner */}
+            &lt;div className=&quot;space-y-3.5 pt-3 border-t border-white/10&quot;&gt;
+              &lt;div className=&quot;bg-slate-900/60 border border-white/5 rounded-xl p-3&quot;&gt;
+                &lt;h5 className=&quot;text-[9px] text-rose-400 font-bold uppercase tracking-widest flex items-center gap-1 font-mono&quot;&gt;
+                  &lt;Heart className=&quot;w-3.5 h-3.5 fill-rose-400&quot; /&gt;
+                  Primary Struggle Points
+                &lt;/h5&gt;
+                &lt;p className=&quot;text-xs text-slate-300 leading-relaxed font-semibold mt-1&quot;&gt;
+                  {formData.heroPainPoint || (
+                    &lt;span className=&quot;text-slate-600 italic&quot;&gt;What is their main daily hassle or trouble? Enter left...&lt;/span&gt;
+                  )}
+                &lt;/p&gt;
+              &lt;/div&gt;
+
+              &lt;div className=&quot;flex items-center gap-2 bg-indigo-950/40 border border-white/5 rounded-xl p-2.5&quot;&gt;
+                &lt;Search className=&quot;w-3.5 h-3.5 text-indigo-300 shrink-0&quot; /&gt;
+                &lt;div className=&quot;min-w-0&quot;&gt;
+                  &lt;h5 className=&quot;text-[9px] text-indigo-400 font-bold uppercase tracking-wider leading-none m-0 font-mono&quot;&gt;
+                    Advertising Lounge Hangout
+                  &lt;/h5&gt;
+                  &lt;p className=&quot;text-[11px] text-indigo-200 truncate font-bold mt-0.5&quot;&gt;
+                    {formData.heroHangout || &lt;span className=&quot;text-slate-600 italic&quot;&gt;Where do we post?&lt;/span&gt;}
+                  &lt;/p&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;AnimatePresence&gt;
+        {showHelper &amp;&amp; (
+          &lt;motion.div
+            initial={{ opacity: 0, y: 50 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 50 }}
+            className=&quot;fixed bottom-6 right-6 bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 border border-slate-800 z-50 pointer-events-none&quot;
+          &gt;
+            &lt;Sparkles className=&quot;w-5 h-5 text-amber-400 animate-spin&quot; /&gt;
+            &lt;span className=&quot;text-xs font-bold&quot;&gt;🪄 Suggestions Loaded into Workspace Card!&lt;/span&gt;
+          &lt;/motion.div&gt;
+        )}
+      &lt;/AnimatePresence&gt;
+    &lt;/div&gt;
+  );
+}
+</pre>
+<hr><h2>src/components/PositioningModule.tsx</h2><pre>import React, { useState, useEffect } from &#x27;react&#x27;;
+import { PositioningMadLibs, PresetBusiness } from &#x27;../types&#x27;;
+import { Landmark, Sparkles, Send, RefreshCw, Award } from &#x27;lucide-react&#x27;;
+import { motion, AnimatePresence } from &#x27;motion/react&#x27;;
+
+interface PositioningModuleProps {
+  initialData: PositioningMadLibs;
+  preset: PresetBusiness | undefined;
+  onSave: (data: PositioningMadLibs) =&gt; void;
+  onNext: () =&gt; void;
+  heroName: string; // Feed from first step for personalized text!
+}
+
+export default function PositioningModule({
+  initialData,
+  preset,
+  onSave,
+  onNext,
+  heroName,
+}: PositioningModuleProps) {
+  const [formData, setFormData] = useState&lt;PositioningMadLibs&gt;({ ...initialData });
+  const [flashMessage, setFlashMessage] = useState(false);
+
+  const handleApplyPreset = () =&gt; {
+    if (preset?.suggestedPositioning) {
+      const suggested = preset.suggestedPositioning;
+      const updated = {
+        targetHero: suggested.targetHero || &#x27;&#x27;,
+        problem: suggested.problem || &#x27;&#x27;,
+        competitor: suggested.competitor || &#x27;&#x27;,
+        uniqueFeature: suggested.uniqueFeature || &#x27;&#x27;,
+        brandValue: suggested.brandValue || &#x27;&#x27;,
+      };
+      setFormData(updated);
+      onSave(updated);
+      setFlashMessage(true);
+      setTimeout(() =&gt; setFlashMessage(false), 2000);
+    }
+  };
+
+  const handleFieldChange = (field: keyof PositioningMadLibs, value: string) =&gt; {
+    const updated = { ...formData, [field]: value };
+    setFormData(updated);
+    onSave(updated); // Sync with local storage
+  };
+
+  // Check if complete
+  const isFormComplete = () =&gt; {
+    return (
+      formData.targetHero.trim().length &gt; 2 &amp;&amp;
+      formData.problem.trim().length &gt; 2 &amp;&amp;
+      formData.competitor.trim().length &gt; 2 &amp;&amp;
+      formData.uniqueFeature.trim().length &gt; 2 &amp;&amp;
+      formData.brandValue.trim().length &gt; 2
+    );
+  };
+
+  return (
+    &lt;div className=&quot;grid grid-cols-1 lg:grid-cols-12 gap-8&quot;&gt;
+      {/* Interactive Mad Libs Forms */}
+      &lt;div className=&quot;lg:col-span-7 glass-card rounded-3xl border border-white/65 p-6 shadow-md relative z-10&quot;&gt;
+        &lt;div&gt;
+          &lt;span className=&quot;text-[10px] font-black text-amber-700 bg-amber-500/10 px-2.5 py-1 rounded-full uppercase tracking-wider border border-amber-500/10&quot;&gt;
+            Practice 2: Brand Positioning
+          &lt;/span&gt;
+          &lt;h3 className=&quot;text-2xl font-extrabold text-slate-850 mt-2 flex items-center gap-2 font-display&quot;&gt;
+            &lt;Landmark className=&quot;w-5.5 h-5.5 text-yellow-600&quot; /&gt;
+            The Positioning Mad Libs Game
+          &lt;/h3&gt;
+          &lt;p className=&quot;text-xs text-slate-500 mt-1 leading-relaxed font-medium&quot;&gt;
+            Positioning is telling the world how your product is completely different and{&#x27; &#x27;}
+            &lt;strong&gt;ten times cooler&lt;/strong&gt; than what already exists. Let&#x27;s fill in the blanks
+            of the &quot;Ultimate Startup Formula&quot; below!
+          &lt;/p&gt;
+        &lt;/div&gt;
+
+        {/* Suggestion alert drawer */}
+        {preset?.suggestedPositioning &amp;&amp; (
+          &lt;div className=&quot;bg-amber-550/5 border border-amber-300/40 rounded-2xl p-4 my-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3&quot;&gt;
+            &lt;div&gt;
+              &lt;p className=&quot;text-xs font-black text-amber-950 flex items-center gap-1&quot;&gt;
+                &lt;Sparkles className=&quot;w-4 h-4 text-amber-500&quot; /&gt; Need a positioning trigger?
+              &lt;/p&gt;
+              &lt;p className=&quot;text-[11px] text-slate-500 mt-0.5 font-bold&quot;&gt;
+                We can load a smart positioning setup built precisely for a{&#x27; &#x27;}
+                &lt;strong&gt;{preset.title}&lt;/strong&gt; competitor matchup.
+              &lt;/p&gt;
+            &lt;/div&gt;
+            &lt;button
+              id=&quot;btn-apply-pos-preset&quot;
+              onClick={handleApplyPreset}
+              className=&quot;bg-amber-500 hover:bg-amber-600 active:scale-95 text-white font-black text-xs px-3.5 py-2 rounded-xl transition-all shadow-sm shrink-0 cursor-pointer&quot;
+            &gt;
+              Autofill Mad Libs 🪄
+            &lt;/button&gt;
+          &lt;/div&gt;
+        )}
+
+        {/* Visual Game Fill Sheets */}
+        &lt;div className=&quot;bg-white/20 border border-white/35 rounded-2xl p-5 md:p-6 space-y-5 shadow-xs mt-4&quot;&gt;
+          &lt;p className=&quot;text-[10px] font-black text-indigo-700 bg-indigo-500/5 px-2.5 py-0.5 rounded-full inline-block tracking-wider uppercase&quot;&gt;
+            FILL IN THE BLANKS:
+          &lt;/p&gt;
+
+          &lt;div className=&quot;space-y-4 text-xs md:text-sm font-semibold text-slate-800 leading-relaxed&quot;&gt;
+            {/* Target blank */}
+            &lt;div className=&quot;flex flex-col gap-1&quot;&gt;
+              &lt;span&gt;
+                &quot;Our business is designed for (example:{&#x27; &#x27;}
+                &lt;span className=&quot;text-indigo-600 font-extrabold&quot;&gt;{heroName || &#x27;skating fans&#x27;}&lt;/span&gt; or{&#x27; &#x27;}
+                &lt;span className=&quot;italic&quot;&gt;our Target Hero category&lt;/span&gt;)
+              &lt;/span&gt;
+              &lt;input
+                id=&quot;pos-target-hero&quot;
+                type=&quot;text&quot;
+                value={formData.targetHero}
+                onChange={(e) =&gt; handleFieldChange(&#x27;targetHero&#x27;, e.target.value)}
+                placeholder=&quot;e.g. eco-friendly teen skateboarders&quot;
+                className=&quot;glass-input focus:bg-white/90 focus:border-yellow-500 rounded-xl px-3 py-1.5 font-extrabold outline-hidden text-slate-850 mt-1&quot;
+              /&gt;
+            &lt;/div&gt;
+
+            {/* Problem blank */}
+            &lt;div className=&quot;flex flex-col gap-1&quot;&gt;
+              &lt;span&gt;who are tired of and struggle with (the customer problem):&lt;/span&gt;
+              &lt;input
+                id=&quot;pos-problem&quot;
+                type=&quot;text&quot;
+                value={formData.problem}
+                onChange={(e) =&gt; handleFieldChange(&#x27;problem&#x27;, e.target.value)}
+                placeholder=&quot;e.g. paying hundreds for boards made from cut timber trees&quot;
+                className=&quot;glass-input focus:bg-white/90 focus:border-yellow-500 rounded-xl px-3 py-1.5 font-extrabold outline-hidden text-slate-850 mt-1&quot;
+              /&gt;
+            &lt;/div&gt;
+
+            {/* Competitor blank */}
+            &lt;div className=&quot;flex flex-col gap-1&quot;&gt;
+              &lt;span&gt;Unlike the main classic competitor, which is:&lt;/span&gt;
+              &lt;input
+                id=&quot;pos-competitor&quot;
+                type=&quot;text&quot;
+                value={formData.competitor}
+                onChange={(e) =&gt; handleFieldChange(&#x27;competitor&#x27;, e.target.value)}
+                placeholder=&quot;e.g. standard store wooden plastic board brands&quot;
+                className=&quot;glass-input focus:bg-white/90 focus:border-yellow-500 rounded-xl px-3 py-1.5 font-extrabold outline-hidden text-slate-850 mt-1&quot;
+              /&gt;
+            &lt;/div&gt;
+
+            {/* Unique feature blank */}
+            &lt;div className=&quot;flex flex-col gap-1&quot;&gt;
+              &lt;span&gt;Our brand provides the amazing unique feature:&lt;/span&gt;
+              &lt;input
+                id=&quot;pos-unique-feature&quot;
+                type=&quot;text&quot;
+                value={formData.uniqueFeature}
+                onChange={(e) =&gt; handleFieldChange(&#x27;uniqueFeature&#x27;, e.target.value)}
+                placeholder=&quot;e.g. unbreakable boards recycled 100% from ocean fishing nets&quot;
+                className=&quot;glass-input focus:bg-white/90 focus:border-yellow-500 rounded-xl px-3 py-1.5 font-extrabold outline-hidden text-slate-850 mt-1&quot;
+              /&gt;
+            &lt;/div&gt;
+
+            {/* Brand Value blank */}
+            &lt;div className=&quot;flex flex-col gap-1&quot;&gt;
+              &lt;span&gt;because we strongly believe (our brand value/mission):&lt;/span&gt;
+              &lt;input
+                id=&quot;pos-brand-value&quot;
+                type=&quot;text&quot;
+                value={formData.brandValue}
+                onChange={(e) =&gt; handleFieldChange(&#x27;brandValue&#x27;, e.target.value)}
+                placeholder=&quot;e.g. skateparks should protect sea life, not pollute it&quot;
+                className=&quot;glass-input focus:bg-white/90 focus:border-yellow-500 rounded-xl px-3 py-1.5 font-extrabold outline-hidden text-slate-850 mt-1&quot;
+              /&gt;
+              &lt;span&gt;.&quot;&lt;/span&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        {/* Action Button */}
+        &lt;div className=&quot;flex justify-end gap-3 border-t border-indigo-200/40 pt-5 mt-6&quot;&gt;
+          &lt;button
+            id=&quot;btn-save-positioning&quot;
+            onClick={onNext}
+            disabled={!isFormComplete()}
+            className={`w-full sm:w-auto font-black text-sm px-6 py-3 rounded-2xl flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer ${
+              isFormComplete()
+                ? &#x27;bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-600 hover:to-yellow-600 text-slate-950&#x27;
+                : &#x27;bg-white/30 text-slate-400 cursor-not-allowed border border-white/25&#x27;
+            }`}
+          &gt;
+            Lock-In Positioning Statement 🎯
+          &lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      {/* Visual Neon Billboard Rendering */}
+      &lt;div className=&quot;lg:col-span-5 flex flex-col gap-6 relative z-10&quot;&gt;
+        &lt;div className=&quot;bg-slate-950/80 backdrop-blur-md text-white rounded-3xl p-6 border border-white/10 shadow-xl flex flex-col justify-between min-h-[420px]&quot;&gt;
+          &lt;div&gt;
+            &lt;div className=&quot;flex justify-between items-center border-b border-slate-800 pb-3 mb-4&quot;&gt;
+              &lt;span className=&quot;text-[10px] font-bold text-yellow-400 uppercase tracking-widest&quot;&gt;
+                💡 Neon Brand Billboard
+              &lt;/span&gt;
+              &lt;span className=&quot;text-[10px] text-slate-500 font-mono&quot;&gt;BILLBOARD_EMULATOR_07&lt;/span&gt;
+            &lt;/div&gt;
+
+            {/* Simulated Live Glowing text */}
+            &lt;div className=&quot;space-y-4&quot;&gt;
+              {!isFormComplete() &amp;&amp; (
+                &lt;div className=&quot;py-12 text-center text-slate-600 border border-dashed border-slate-800 rounded-2xl&quot;&gt;
+                  &lt;RefreshCw className=&quot;w-8 h-8 text-slate-700 animate-spin mx-auto mb-3&quot; /&gt;
+                  &lt;p className=&quot;text-xs font-bold font-mono&quot;&gt;WAITING_FOR_SENSORY_DATA&lt;/p&gt;
+                  &lt;p className=&quot;text-[10px] mt-1 text-slate-500 max-w-[200px] mx-auto&quot;&gt;
+                    Fill in all blanks on the worksheet to illuminate this neon billboard!
+                  &lt;/p&gt;
+                &lt;/div&gt;
+              )}
+
+              {isFormComplete() &amp;&amp; (
+                &lt;motion.div
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  className=&quot;font-sans leading-relaxed tracking-wide text-slate-200 text-sm md:text-base space-y-4&quot;
+                &gt;
+                  &lt;p&gt;
+                    &quot;Our business is designed for{&#x27; &#x27;}
+                    &lt;span className=&quot;text-yellow-400 font-extrabold underline decoration-yellow-400/40 bg-yellow-400/5 px-2 py-0.5 rounded-lg whitespace-normal inline-block&quot;&gt;
+                      {formData.targetHero}
+                    &lt;/span&gt;{&#x27; &#x27;}
+                    who are tired of and struggle with{&#x27; &#x27;}
+                    &lt;span className=&quot;text-indigo-400 font-bold bg-indigo-400/5 px-2 py-0.5 rounded-lg whitespace-normal inline-block&quot;&gt;
+                      {formData.problem}
+                    &lt;/span&gt;
+                    .&quot;
+                  &lt;/p&gt;
+
+                  &lt;p&gt;
+                    &quot;Unlike{&#x27; &#x27;}
+                    &lt;span className=&quot;text-pink-400 font-bold bg-pink-400/5 px-2 py-0.5 rounded-lg whitespace-normal inline-block&quot;&gt;
+                      {formData.competitor}
+                    &lt;/span&gt;
+                    , we provide{&#x27; &#x27;}
+                    &lt;span className=&quot;text-emerald-400 font-extrabold bg-emerald-400/5 px-2 py-0.5 rounded-lg whitespace-normal inline-block&quot;&gt;
+                      {formData.uniqueFeature}
+                    &lt;/span&gt;{&#x27; &#x27;}
+                    because we strongly believe that{&#x27; &#x27;}
+                    &lt;span className=&quot;text-cyan-400 font-bold bg-cyan-400/5 px-2 py-0.5 rounded-lg whitespace-normal inline-block&quot;&gt;
+                      {formData.brandValue}
+                    &lt;/span&gt;
+                    .&quot;
+                  &lt;/p&gt;
+                &lt;/motion.div&gt;
+              )}
+            &lt;/div&gt;
+          &lt;/div&gt;
+
+          &lt;div className=&quot;border-t border-slate-800 pt-4 mt-6&quot;&gt;
+            &lt;div className=&quot;flex items-center gap-3 bg-slate-900/60 p-3 rounded-2xl border border-slate-800/40&quot;&gt;
+              &lt;Award className=&quot;w-7 h-7 text-yellow-400 animate-pulse shrink-0&quot; /&gt;
+              &lt;div&gt;
+                &lt;h5 className=&quot;text-[10px] text-yellow-400 font-bold uppercase tracking-wider leading-none&quot;&gt;
+                  Competition Worthy Bonus
+                &lt;/h5&gt;
+                &lt;p className=&quot;text-[10px] text-slate-400 leading-tight mt-1 font-medium&quot;&gt;
+                  {isFormComplete()
+                    ? &quot;Perfect positioning draft! Judges love when you clearly state WHO your customer is and WHAT makes your model unique.&quot;
+                    : &quot;Fill out the blanks to find your secret formula. This helps judges remember your business name above others!&quot;}
+                &lt;/p&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;AnimatePresence&gt;
+        {flashMessage &amp;&amp; (
+          &lt;motion.div
+            initial={{ opacity: 0, y: 50 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 50 }}
+            className=&quot;fixed bottom-6 right-6 bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 border border-slate-800 z-50 pointer-events-none&quot;
+          &gt;
+            &lt;Sparkles className=&quot;w-5 h-5 text-yellow-400&quot; /&gt;
+            &lt;span className=&quot;text-xs font-bold&quot;&gt;🎯 Smart Positioning Formula applied!&lt;/span&gt;
+          &lt;/motion.div&gt;
+        )}
+      &lt;/AnimatePresence&gt;
+    &lt;/div&gt;
+  );
+}
+</pre>
+<hr><h2>src/components/FourPsModule.tsx</h2><pre>import React, { useState, useEffect } from &#x27;react&#x27;;
+import { FourPsState, PresetBusiness } from &#x27;../types&#x27;;
+import { ShoppingBag, DollarSign, MapPin, Megaphone, Coins, Sparkles, Plus, Trash, Check, HelpCircle } from &#x27;lucide-react&#x27;;
+import { motion, AnimatePresence } from &#x27;motion/react&#x27;;
+
+interface FourPsProps {
+  initialData: FourPsState;
+  preset: PresetBusiness | undefined;
+  productTitle?: string;
+  productDescription?: string;
+  onSave: (data: FourPsState) =&gt; void;
+  onNext: () =&gt; void;
+  activeP: &#x27;product&#x27; | &#x27;pricing&#x27; | &#x27;place&#x27; | &#x27;promotion&#x27;;
+  onGoToP: (p: &#x27;product&#x27; | &#x27;pricing&#x27; | &#x27;place&#x27; | &#x27;promotion&#x27;) =&gt; void;
+}
+
+export default function FourPsModule({
+  initialData,
+  preset,
+  productTitle,
+  productDescription,
+  onSave,
+  onNext,
+  activeP,
+  onGoToP,
+}: FourPsProps) {
+  const [formData, setFormData] = useState&lt;FourPsState&gt;({ ...initialData });
+  const [newFeature, setNewFeature] = useState(&#x27;&#x27;);
+  const [itemsProjected, setItemsProjected] = useState(100);
+  const [newCustomPlace, setNewCustomPlace] = useState(&#x27;&#x27;);
+  const [newCustomPromoPlan, setNewCustomPromoPlan] = useState(&#x27;&#x27;);
+  const [newCustomPromoChannel, setNewCustomPromoChannel] = useState(&#x27;&#x27;);
+
+  // Auto-generation states
+  const [isGeneratingFeatures, setIsGeneratingFeatures] = useState(false);
+  const [isGeneratingPackaging, setIsGeneratingPackaging] = useState(false);
+  const [generationError, setGenerationError] = useState&lt;string | null&gt;(null);
+
+  // Sync state upward when changed
+  const updateData = (updated: FourPsState) =&gt; {
+    setFormData(updated);
+    onSave(updated);
+  };
+
+  // AI Generation Handlers
+  const handleAutoGenerateFeatures = async () =&gt; {
+    setGenerationError(null);
+    setIsGeneratingFeatures(true);
+    try {
+      const response = await fetch(&quot;/api/generate&quot;, {
+        method: &quot;POST&quot;,
+        headers: { &quot;Content-Type&quot;: &quot;application/json&quot; },
+        body: JSON.stringify({
+          productTitle: productTitle || preset?.title || &quot;My Cool Product&quot;,
+          productDescription: productDescription || preset?.description || &quot;&quot;,
+          type: &quot;features&quot;
+        })
+      });
+
+      if (!response.ok) {
+        const errData = await response.json().catch(() =&gt; ({}));
+        throw new Error(errData.error || &quot;Failed to generate features&quot;);
+      }
+
+      const data = await response.json();
+      if (data.features &amp;&amp; data.features.length &gt; 0) {
+        const updated = {
+          ...formData,
+          productFeatures: data.features
+        };
+        updateData(updated);
+      } else {
+        throw new Error(&quot;Empty features returned&quot;);
+      }
+    } catch (err: any) {
+      console.warn(&quot;API feature generation failed, falling back&quot;, err);
+      // Fallback to preset if available
+      if (preset?.suggestedFourPs?.productFeatures) {
+        const updated = {
+          ...formData,
+          productFeatures: [...preset.suggestedFourPs.productFeatures]
+        };
+        updateData(updated);
+        setGenerationError(&quot;Used offline template suggestions because Gemini API key is not configured.&quot;);
+      } else {
+        // Fallback custom defaults
+        const customDefaults = [
+          &quot;✨ Ultra-durable body built with eco-materials&quot;,
+          &quot;🌟 Personalized dynamic color overlays&quot;,
+          &quot;⚡ Safe, high-efficiency smart-charge utility&quot;
+        ];
+        const updated = {
+          ...formData,
+          productFeatures: customDefaults
+        };
+        updateData(updated);
+        setGenerationError(`Using offline ideas because of error: ${err.message}.`);
+      }
+    } finally {
+      setIsGeneratingFeatures(false);
+    }
+  };
+
+  const handleAutoGeneratePackaging = async () =&gt; {
+    setGenerationError(null);
+    setIsGeneratingPackaging(true);
+    try {
+      const response = await fetch(&quot;/api/generate&quot;, {
+        method: &quot;POST&quot;,
+        headers: { &quot;Content-Type&quot;: &quot;application/json&quot; },
+        body: JSON.stringify({
+          productTitle: productTitle || preset?.title || &quot;My Cool Product&quot;,
+          productDescription: productDescription || preset?.description || &quot;&quot;,
+          type: &quot;packaging&quot;
+        })
+      });
+
+      if (!response.ok) {
+        const errData = await response.json().catch(() =&gt; ({}));
+        throw new Error(errData.error || &quot;Failed to generate packaging&quot;);
+      }
+
+      const data = await response.json();
+      if (data.packaging) {
+        const updated = {
+          ...formData,
+          productPackaging: data.packaging
+        };
+        updateData(updated);
+      } else {
+        throw new Error(&quot;Empty packaging returned&quot;);
+      }
+    } catch (err: any) {
+      console.warn(&quot;API packaging generation failed, falling back&quot;, err);
+      // Fallback to preset if available
+      if (preset?.suggestedFourPs?.productPackaging) {
+        const updated = {
+          ...formData,
+          productPackaging: preset.suggestedFourPs.productPackaging
+        };
+        updateData(updated);
+        setGenerationError(&quot;Used offline template suggestions because Gemini API key is not configured.&quot;);
+      } else {
+        // Fallback custom defaults
+        const customDefault = &quot;📦 Compressed zero-waste biodegradable packaging containing seed capsules&quot;;
+        const updated = {
+          ...formData,
+          productPackaging: customDefault
+        };
+        updateData(updated);
+        setGenerationError(`Using offline space-saver pack idea due to: ${err.message}`);
+      }
+    } finally {
+      setIsGeneratingPackaging(false);
+    }
+  };
+
+  // Preset Loaders
+  useEffect(() =&gt; {
+    if (preset?.suggestedFourPs) {
+      // Allow merging preset
+    }
+  }, [preset]);
+
+  const handleApplyPresetP = () =&gt; {
+    if (preset?.suggestedFourPs) {
+      const suggested = preset.suggestedFourPs;
+      const updated = {
+        productFeatures: [...(suggested.productFeatures || [])],
+        productPackaging: suggested.productPackaging || &#x27;&#x27;,
+        costToMake: suggested.costToMake || 1.0,
+        sellingPrice: suggested.sellingPrice || 3.0,
+        placesToSell: [...(suggested.placesToSell || [])],
+        promoStrategies: [...(suggested.promoStrategies || [])],
+        promoChannels: [...(suggested.promoChannels || [])],
+      };
+      updateData(updated);
+    }
+  };
+
+  // P1: Add Product Feature
+  const handleAddFeature = () =&gt; {
+    if (newFeature.trim()) {
+      const updated = {
+        ...formData,
+        productFeatures: [...formData.productFeatures, newFeature.trim()],
+      };
+      updateData(updated);
+      setNewFeature(&#x27;&#x27;);
+    }
+  };
+
+  const handleRemoveFeature = (index: number) =&gt; {
+    const updated = {
+      ...formData,
+      productFeatures: formData.productFeatures.filter((_, i) =&gt; i !== index),
+    };
+    updateData(updated);
+  };
+
+  // P3: Toggle Place Channel
+  const togglePlace = (place: string) =&gt; {
+    const current = formData.placesToSell;
+    const nextPlaces = current.includes(place)
+      ? current.filter((p) =&gt; p !== place)
+      : [...current, place];
+
+    const updated = { ...formData, placesToSell: nextPlaces };
+    updateData(updated);
+  };
+
+  const handleAddCustomPlace = () =&gt; {
+    if (newCustomPlace.trim()) {
+      const val = newCustomPlace.trim();
+      if (!formData.placesToSell.includes(val)) {
+        const updated = {
+          ...formData,
+          placesToSell: [...formData.placesToSell, val],
+        };
+        updateData(updated);
+      }
+      setNewCustomPlace(&#x27;&#x27;);
+    }
+  };
+
+  // P4: Toggle/Add Promotion Tactic &amp; Marketing Channel
+  const togglePromoPlan = (promo: string) =&gt; {
+    const current = formData.promoStrategies;
+    const nextPromos = current.includes(promo)
+      ? current.filter((p) =&gt; p !== promo)
+      : [...current, promo];
+
+    const updated = { ...formData, promoStrategies: nextPromos };
+    updateData(updated);
+  };
+
+  const handleAddCustomPromoPlan = () =&gt; {
+    if (newCustomPromoPlan.trim()) {
+      const val = newCustomPromoPlan.trim();
+      if (!formData.promoStrategies.includes(val)) {
+        const updated = {
+          ...formData,
+          promoStrategies: [...formData.promoStrategies, val],
+        };
+        updateData(updated);
+      }
+      setNewCustomPromoPlan(&#x27;&#x27;);
+    }
+  };
+
+  const togglePromoChannel = (chan: string) =&gt; {
+    const current = formData.promoChannels || [];
+    const nextChannels = current.includes(chan)
+      ? current.filter((c) =&gt; c !== chan)
+      : [...current, chan];
+
+    const updated = { ...formData, promoChannels: nextChannels };
+    updateData(updated);
+  };
+
+  const handleAddCustomPromoChannel = () =&gt; {
+    if (newCustomPromoChannel.trim()) {
+      const val = newCustomPromoChannel.trim();
+      const currentChannels = formData.promoChannels || [];
+      if (!currentChannels.includes(val)) {
+        const updated = {
+          ...formData,
+          promoChannels: [...currentChannels, val],
+        };
+        updateData(updated);
+      }
+      setNewCustomPromoChannel(&#x27;&#x27;);
+    }
+  };
+
+  // Place defaults
+  const placeOptions = [
+    { id: &#x27;school&#x27;, label: &#x27;🏫 School Bake Sales &amp; Tuck Shop&#x27;, desc: &#x27;Direct face-to-face sales to classmates&#x27; },
+    { id: &#x27;online&#x27;, label: &#x27;💻 Online Instagram / Etsy Store&#x27;, desc: &#x27;Wide reach but requires parent postage assistance&#x27; },
+    { id: &#x27;market&#x27;, label: &#x27;🎪 Weekend Artisan / Farmers Market&#x27;, desc: &#x27;Awesome place to speak with community neighbors&#x27; },
+    { id: &#x27;app&#x27;, label: &#x27;📱 Mobile App Stores (Apple/Google)&#x27;, desc: &#x27;Instant global downloads for digital games&#x27; },
+    { id: &#x27;parks&#x27;, label: &#x27;🎁 Pop-up Stands at Sports Parks&#x27;, desc: &#x27;Hot spot for custom quick physical gear or sweets&#x27; },
+  ];
+
+  // Promo defaults: Part 1 - Advertising and Promotion Plan
+  const promoPlanOptions = [
+    { id: &#x27;tiktok_video&#x27;, label: &#x27;🎥 Record a fun TikTok / Reel&#x27;, desc: &#x27;Silly trending filters, reviews, and unboxings of your product&#x27; },
+    { id: &#x27;stickers_dist&#x27;, label: &#x27;🎒 Distribute holographic stickers&#x27;, desc: &#x27;Cool custom logo stickers friends paste on laptops and water bottles&#x27; },
+    { id: &#x27;assembly_pitch&#x27;, label: &#x27;🎤 Presentation pitch during recess&#x27;, desc: &#x27;Gain rapid sign-ups using presentation slides and megaphone hype&#x27; },
+    { id: &#x27;discounts_deal&#x27;, label: &#x27;🎟️ Launch Day Buy-1-Get-1 codes&#x27;, desc: &#x27;Invite class friends to purchase instantly&#x27; },
+    { id: &#x27;trials_free&#x27;, label: &#x27;🎁 Give free trials to classmates&#x27;, desc: &#x27;Get everyone testing and talking about it&#x27; },
+  ];
+
+  // Promo defaults: Part 2 - Marketing Channels
+  const promoChannelOptions = [
+    { id: &#x27;insta_tiktok&#x27;, label: &#x27;📱 Instagram &amp; TikTok accounts&#x27;, desc: &#x27;Reach your friends and public followers online&#x27; },
+    { id: &#x27;school_halls&#x27;, label: &#x27;🏫 School lunchrooms &amp; hallways&#x27;, desc: &#x27;Spread word face-to-face where everyone hangs out&#x27; },
+    { id: &#x27;gaming_com&#x27;, label: &#x27;🎮 Roblox, Fortnite &amp; Discord chat rooms&#x27;, desc: &#x27;Buzz your gaming guilds and team servers&#x27; },
+    { id: &#x27;comm_boards&#x27;, label: &#x27;🎪 Local hobby shops &amp; market pin-boards&#x27;, desc: &#x27;Pin posters where families walk by&#x27; },
+    { id: &#x27;word_mouth&#x27;, label: &#x27;🎒 Direct word-of-mouth chatter&#x27;, desc: &#x27;Word spreads fast when friends love what they see!&#x27; },
+  ];
+
+  // Pricing math calculations
+  const cost = formData.costToMake || 0;
+  const price = formData.sellingPrice || 0;
+  const singleProfit = Number((price - cost).toFixed(2));
+  const profitMargin = price &gt; 0 ? Math.round(((price - cost) / price) * 100) : 0;
+  const totalRevenue = Number((price * itemsProjected).toFixed(2));
+  const totalCost = Number((cost * itemsProjected).toFixed(2));
+  const totalProfit = Number((singleProfit * itemsProjected).toFixed(2));
+
+  // Kid goal feedback based on profit
+  let projectedMilestone = &#x27;🌱 Seed Money startup fund!&#x27;;
+  let milestoneDesc = &#x27;Excellent start! This helps buy core materials to refine your formulas.&#x27;;
+  let milestoneIcon = &#x27;🌱&#x27;;
+
+  if (totalProfit &gt;= 1500) {
+    projectedMilestone = &#x27;🚀 Complete Expansion Startup Mode!&#x27;;
+    milestoneDesc = &#x27;Amazing! You could afford your own manufacturing line or high-scale custom gears.&#x27;;
+    milestoneIcon = &#x27;🚀&#x27;;
+  } else if (totalProfit &gt;= 500) {
+    projectedMilestone = &#x27;🍕 Class Pizza Party &amp; Custom Prints!&#x27;;
+    milestoneDesc = &#x27;Phenomenal! You would make enough pocket savings to run large school events and ads.&#x27;;
+    milestoneIcon = &#x27;🍕&#x27;;
+  } else if (totalProfit &gt;= 100) {
+    projectedMilestone = &#x27;🎧 Hot New High-End Gaming Headset!&#x27;;
+    milestoneDesc = &#x27;Awesome value! This profit would easily fund nice customized luxury gaming setup items.&#x27;;
+    milestoneIcon = &#x27;🎧&#x27;;
+  } else if (totalProfit &gt;= 30) {
+    projectedMilestone = &#x27;🍿 Premium Movie Night Ticket &amp; Popcorn!&#x27;;
+    milestoneDesc = &#x27;Great job! A fun weekend reward funded entirely by your bright startup brain.&#x27;;
+    milestoneIcon = &#x27;🍿&#x27;;
+  }
+
+  return (
+    &lt;div className=&quot;grid grid-cols-1 lg:grid-cols-12 gap-8&quot;&gt;
+      {/* Visual Navigation Sub-Tabs */}
+      &lt;div className=&quot;lg:col-span-3 flex flex-row lg:flex-col gap-2 overflow-x-auto pb-4 lg:pb-0 shrink-0&quot;&gt;
+        &lt;button
+          id=&quot;btn-p-product&quot;
+          onClick={() =&gt; onGoToP(&#x27;product&#x27;)}
+          className={`flex items-center gap-3 px-4 py-3 rounded-2xl border text-left text-xs font-black transition-all shrink-0 w-[140px] lg:w-full cursor-pointer ${
+            activeP === &#x27;product&#x27;
+              ? &#x27;bg-emerald-600/90 border-emerald-500 text-white shadow-xs&#x27;
+              : &#x27;bg-white/40 border-white/25 text-slate-705 backdrop-blur-xs hover:bg-white/60&#x27;
+          }`}
+        &gt;
+          &lt;ShoppingBag className=&quot;w-4 h-4 shrink-0&quot; /&gt;
+          &lt;div className=&quot;text-left&quot;&gt;
+            &lt;p className=&quot;text-[9px] uppercase tracking-wider opacity-80 leading-none&quot;&gt;P1 Strategy&lt;/p&gt;
+            &lt;p className=&quot;text-[11px] font-bold mt-1&quot;&gt;PRODUCT&lt;/p&gt;
+          &lt;/div&gt;
+        &lt;/button&gt;
+
+        &lt;button
+          id=&quot;btn-p-price&quot;
+          onClick={() =&gt; onGoToP(&#x27;pricing&#x27;)}
+          className={`flex items-center gap-3 px-4 py-3 rounded-2xl border text-left text-xs font-black transition-all shrink-0 w-[140px] lg:w-full cursor-pointer ${
+            activeP === &#x27;pricing&#x27;
+              ? &#x27;bg-amber-500/90 border-amber-400 text-white shadow-xs&#x27;
+              : &#x27;bg-white/40 border-white/25 text-slate-705 backdrop-blur-xs hover:bg-white/60&#x27;
+          }`}
+        &gt;
+          &lt;DollarSign className=&quot;w-4 h-4 shrink-0&quot; /&gt;
+          &lt;div className=&quot;text-left&quot;&gt;
+            &lt;p className=&quot;text-[9px] uppercase tracking-wider opacity-80 leading-none&quot;&gt;P2 Strategy&lt;/p&gt;
+            &lt;p className=&quot;text-[11px] font-bold mt-1&quot;&gt;PRICE&lt;/p&gt;
+          &lt;/div&gt;
+        &lt;/button&gt;
+
+        &lt;button
+          id=&quot;btn-p-place&quot;
+          onClick={() =&gt; onGoToP(&#x27;place&#x27;)}
+          className={`flex items-center gap-3 px-4 py-3 rounded-2xl border text-left text-xs font-black transition-all shrink-0 w-[140px] lg:w-full cursor-pointer ${
+            activeP === &#x27;place&#x27;
+              ? &#x27;bg-blue-600/90 border-blue-500 text-white shadow-xs&#x27;
+              : &#x27;bg-white/40 border-white/25 text-slate-705 backdrop-blur-xs hover:bg-white/60&#x27;
+          }`}
+        &gt;
+          &lt;MapPin className=&quot;w-4 h-4 shrink-0&quot; /&gt;
+          &lt;div className=&quot;text-left&quot;&gt;
+            &lt;p className=&quot;text-[9px] uppercase tracking-wider opacity-80 leading-none&quot;&gt;P3 Strategy&lt;/p&gt;
+            &lt;p className=&quot;text-[11px] font-bold mt-1&quot;&gt;PLACE&lt;/p&gt;
+          &lt;/div&gt;
+        &lt;/button&gt;
+
+        &lt;button
+          id=&quot;btn-p-promotion&quot;
+          onClick={() =&gt; onGoToP(&#x27;promotion&#x27;)}
+          className={`flex items-center gap-3 px-4 py-3 rounded-2xl border text-left text-xs font-black transition-all shrink-0 w-[140px] lg:w-full cursor-pointer ${
+            activeP === &#x27;promotion&#x27;
+              ? &#x27;bg-pink-600/90 border-pink-550 text-white shadow-xs&#x27;
+              : &#x27;bg-white/40 border-white/25 text-slate-705 backdrop-blur-xs hover:bg-white/60&#x27;
+          }`}
+        &gt;
+          &lt;Megaphone className=&quot;w-4 h-4 shrink-0&quot; /&gt;
+          &lt;div className=&quot;text-left&quot;&gt;
+            &lt;p className=&quot;text-[9px] uppercase tracking-wider opacity-80 leading-none&quot;&gt;P4 Strategy&lt;/p&gt;
+            &lt;p className=&quot;text-[11px] font-bold mt-1&quot;&gt;PROMOTION&lt;/p&gt;
+          &lt;/div&gt;
+        &lt;/button&gt;
+
+        {/* Suggestion merger inside menu */}
+        &lt;div className=&quot;hidden lg:block border border-indigo-300/30 bg-indigo-500/5 rounded-2xl p-4 mt-6 text-center&quot;&gt;
+          &lt;p className=&quot;text-[10px] font-black text-indigo-700 uppercase tracking-widest flex items-center justify-center gap-1.5&quot;&gt;
+            &lt;Sparkles className=&quot;w-3.5 h-3.5 animate-spin text-indigo-550&quot; /&gt; Suggestion Corner
+          &lt;/p&gt;
+          &lt;p className=&quot;text-[10px] text-slate-500 mt-1.5 leading-relaxed font-bold&quot;&gt;
+            Need an immediate template for this selected category? Click to seed ideas.
+          &lt;/p&gt;
+          &lt;button
+            id=&quot;btn-apply-4ps-suggest&quot;
+            onClick={handleApplyPresetP}
+            className=&quot;w-full bg-gradient-to-r from-indigo-550 to-purple-600 hover:from-indigo-650 hover:to-purple-700 font-extrabold text-[10px] text-white py-2 rounded-xl mt-3 shadow-xs active:scale-95 transition-all cursor-pointer&quot;
+          &gt;
+            Load 4Ps Blueprint 🪄
+          &lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      {/* Main Worksheet Sub-Tab Interface */}
+      &lt;div className=&quot;lg:col-span-9 glass-card rounded-3xl border border-white/65 p-5 md:p-6 shadow-md relative z-10&quot;&gt;
+        {/* P1: Product Workspace */}
+        {activeP === &#x27;product&#x27; &amp;&amp; (
+          &lt;motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }}&gt;
+            &lt;span className=&quot;text-[10px] font-black text-emerald-700 bg-emerald-500/10 px-2.5 py-1 rounded-full uppercase tracking-wider border border-emerald-500/10&quot;&gt;
+              The Product Builder (P1)
+            &lt;/span&gt;
+            &lt;h4 className=&quot;text-xl font-extrabold text-slate-850 mt-2 font-display&quot;&gt;What makes your Product spectacular?&lt;/h4&gt;
+            &lt;p className=&quot;text-xs text-slate-500 mt-1 leading-relaxed font-medium&quot;&gt;
+              Product is what you sell! Here, define the specific materials, cool ingredients, and
+              the customized green packaging that makes your customer scream, &quot;I need one!&quot;
+            &lt;/p&gt;
+
+            {generationError &amp;&amp; (
+              &lt;div className=&quot;bg-amber-500/10 border border-amber-500/20 text-amber-900 rounded-2xl px-4 py-3 text-xs font-bold mt-4 flex items-start gap-2&quot;&gt;
+                &lt;span className=&quot;text-base&quot;&gt;💡&lt;/span&gt;
+                &lt;span&gt;{generationError}&lt;/span&gt;
+              &lt;/div&gt;
+            )}
+
+            &lt;div className=&quot;space-y-5 mt-6&quot;&gt;
+              {/* Product traits list builder */}
+              &lt;div className=&quot;bg-white/20 border border-white/35 rounded-2xl p-5&quot;&gt;
+                &lt;div className=&quot;flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3&quot;&gt;
+                  &lt;label className=&quot;block text-[11px] font-black text-slate-500 uppercase tracking-widest&quot;&gt;
+                    1. List 3 of your product&#x27;s awesome features or traits:
+                  &lt;/label&gt;
+                  &lt;button
+                    id=&quot;btn-auto-generate-features&quot;
+                    type=&quot;button&quot;
+                    onClick={handleAutoGenerateFeatures}
+                    disabled={isGeneratingFeatures}
+                    className=&quot;shrink-0 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 disabled:from-indigo-300 disabled:to-indigo-400 text-white font-extrabold text-[10px] px-3.5 py-1.5 rounded-xl flex items-center justify-center gap-1 active:scale-95 transition-all shadow-xs disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer&quot;
+                  &gt;
+                    &lt;Sparkles className={`w-3.5 h-3.5 ${isGeneratingFeatures ? &#x27;animate-spin text-purple-200&#x27; : &#x27;&#x27;}`} /&gt;
+                    {isGeneratingFeatures ? &quot;Generating...&quot; : &quot;Magic Auto-Generate ✨&quot;}
+                  &lt;/button&gt;
+                &lt;/div&gt;
+                &lt;div className=&quot;flex gap-2&quot;&gt;
+                  &lt;input
+                    id=&quot;input-product-feature&quot;
+                    type=&quot;text&quot;
+                    value={newFeature}
+                    onChange={(e) =&gt; setNewFeature(e.target.value)}
+                    placeholder=&quot;e.g. Glowing cotton candy, organic solar threads, extra flex base...&quot;
+                    className=&quot;flex-1 glass-input focus:bg-white/90 focus:border-emerald-500 rounded-xl px-4 py-2 text-xs font-semibold outline-hidden text-slate-800&quot;
+                    onKeyDown={(e) =&gt; e.key === &#x27;Enter&#x27; &amp;&amp; handleAddFeature()}
+                  /&gt;
+                  &lt;button
+                    id=&quot;btn-add-product-feature&quot;
+                    type=&quot;button&quot;
+                    onClick={handleAddFeature}
+                    className=&quot;bg-emerald-550 hover:bg-emerald-600 text-white font-extrabold text-xs px-4 rounded-xl flex items-center gap-1 active:scale-95 transition-all shadow-xs cursor-pointer&quot;
+                  &gt;
+                    &lt;Plus className=&quot;w-4 h-4&quot; /&gt; Add
+                  &lt;/button&gt;
+                &lt;/div&gt;
+
+                {/* Features display shelf */}
+                &lt;div className=&quot;flex flex-wrap gap-2 mt-4&quot;&gt;
+                  {formData.productFeatures.length === 0 ? (
+                    &lt;p className=&quot;text-xs text-slate-400 font-medium italic&quot;&gt;No features defined. Type and click Add, or use Magic Auto-Generate above!&lt;/p&gt;
+                  ) : (
+                    formData.productFeatures.map((feat, idx) =&gt; (
+                      &lt;span
+                        key={idx}
+                        className=&quot;bg-white/80 text-emerald-800 border border-emerald-400/30 text-xs font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5 shadow-xs&quot;
+                      &gt;
+                        &lt;Check className=&quot;w-3.5 h-3.5 text-emerald-600&quot; /&gt;
+                        {feat}
+                        &lt;button
+                          id={`btn-remove-feature-${idx}`}
+                          onClick={() =&gt; handleRemoveFeature(idx)}
+                          className=&quot;hover:text-rose-500 ml-1 font-extrabold text-xs cursor-pointer&quot;
+                        &gt;
+                          ×
+                        &lt;/button&gt;
+                      &lt;/span&gt;
+                    ))
+                  )}
+                &lt;/div&gt;
+              &lt;/div&gt;
+
+              {/* Packaging selector */}
+              &lt;div className=&quot;bg-white/20 border border-white/35 rounded-2xl p-5&quot;&gt;
+                &lt;div className=&quot;flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3&quot;&gt;
+                  &lt;label className=&quot;block text-[11px] font-black text-slate-500 uppercase tracking-wider&quot;&gt;
+                    2. What kind of packaging or bag does it come in?
+                  &lt;/label&gt;
+                  &lt;button
+                    id=&quot;btn-auto-generate-packaging&quot;
+                    type=&quot;button&quot;
+                    onClick={handleAutoGeneratePackaging}
+                    disabled={isGeneratingPackaging}
+                    className=&quot;shrink-0 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 disabled:from-indigo-300 disabled:to-indigo-400 text-white font-extrabold text-[10px] px-3.5 py-1.5 rounded-xl flex items-center justify-center gap-1 active:scale-95 transition-all shadow-xs disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer&quot;
+                  &gt;
+                    &lt;Sparkles className={`w-3.5 h-3.5 ${isGeneratingPackaging ? &#x27;animate-spin text-purple-200&#x27; : &#x27;&#x27;}`} /&gt;
+                    {isGeneratingPackaging ? &quot;Generating...&quot; : &quot;Magic Auto-Generate ✨&quot;}
+                  &lt;/button&gt;
+                &lt;/div&gt;
+                &lt;input
+                  id=&quot;input-product-packaging&quot;
+                  type=&quot;text&quot;
+                  value={formData.productPackaging}
+                  onChange={(e) =&gt; {
+                    const updated = { ...formData, productPackaging: e.target.value };
+                    updateData(updated);
+                  }}
+                  placeholder=&quot;e.g. Reusable cornstarch biodegradable pouch with sea-turtle sticker&quot;
+                  className=&quot;w-full glass-input focus:bg-white/90 focus:border-emerald-400 rounded-xl px-4 py-2.5 text-xs font-semibold outline-hidden transition-all text-slate-850&quot;
+                /&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+
+            {/* Next P button */}
+            &lt;div className=&quot;flex justify-between items-center border-t border-indigo-200/40 pt-5 mt-8&quot;&gt;
+              &lt;span className=&quot;text-[10px] text-slate-400 font-extrabold uppercase&quot;&gt;Step 1 of 4 completed&lt;/span&gt;
+              &lt;button
+                id=&quot;btn-product-done&quot;
+                onClick={onNext}
+                className=&quot;bg-gradient-to-r from-slate-900 to-slate-950 text-white font-extrabold text-xs px-5 py-2.5 rounded-xl hover:opacity-95 transition-all flex items-center gap-1.5 shadow-xs cursor-pointer&quot;
+              &gt;
+                Onward to Pricing (P2) 🎉
+              &lt;/button&gt;
+            &lt;/div&gt;
+          &lt;/motion.div&gt;
+        )}
+
+        {/* P2: Pricing Workspace */}
+        {activeP === &#x27;pricing&#x27; &amp;&amp; (
+          &lt;motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }}&gt;
+            &lt;span className=&quot;text-[10px] font-black text-amber-700 bg-amber-500/10 px-2.5 py-1 rounded-full uppercase tracking-wider border border-amber-500/10&quot;&gt;
+              The Pricing Lab (P2)
+            &lt;/span&gt;
+            &lt;h4 className=&quot;text-xl font-extrabold text-slate-850 mt-2 font-display&quot;&gt;Setting up your startup margins&lt;/h4&gt;
+            &lt;p className=&quot;text-xs text-slate-500 mt-1 leading-relaxed font-medium&quot;&gt;
+              Price is how much you charge! Let&#x27;s do some bright business calculation. Compare what
+              it &lt;strong&gt;costs to make&lt;/strong&gt; against your final &lt;strong&gt;selling price&lt;/strong&gt; to
+              discover your direct profits!
+            &lt;/p&gt;
+
+            &lt;div className=&quot;grid grid-cols-1 md:grid-cols-12 gap-6 mt-6&quot;&gt;
+              {/* Inputs shelf */}
+              &lt;div className=&quot;md:col-span-6 space-y-4&quot;&gt;
+                &lt;div className=&quot;bg-white/20 border border-white/35 rounded-2xl p-4&quot;&gt;
+                  &lt;div className=&quot;flex justify-between items-center mb-2&quot;&gt;
+                    &lt;label className=&quot;text-[10px] font-black text-slate-500 uppercase tracking-wider&quot;&gt;
+                      1. Cost to make 1 product:
+                    &lt;/label&gt;
+                    &lt;span className=&quot;text-[10px] text-slate-400 font-bold font-mono&quot;&gt;(Materials, ingredients)&lt;/span&gt;
+                  &lt;/div&gt;
+                  &lt;div className=&quot;relative&quot;&gt;
+                    &lt;DollarSign className=&quot;absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500&quot; /&gt;
+                    &lt;input
+                      id=&quot;input-cost-make&quot;
+                      type=&quot;number&quot;
+                      step=&quot;0.01&quot;
+                      value={formData.costToMake}
+                      onChange={(e) =&gt; {
+                        const val = parseFloat(e.target.value) || 0;
+                        const updated = { ...formData, costToMake: val };
+                        updateData(updated);
+                      }}
+                      className=&quot;w-full glass-input focus:bg-white/90 focus:border-amber-500 rounded-xl pl-9 pr-4 py-2 text-xs font-semibold outline-hidden text-slate-850&quot;
+                    /&gt;
+                  &lt;/div&gt;
+                &lt;/div&gt;
+
+                &lt;div className=&quot;bg-white/20 border border-white/35 rounded-2xl p-4&quot;&gt;
+                  &lt;div className=&quot;flex justify-between items-center mb-2&quot;&gt;
+                    &lt;label className=&quot;text-[10px] font-black text-slate-500 uppercase tracking-wider&quot;&gt;
+                      2. Selling Price per product:
+                    &lt;/label&gt;
+                    &lt;span className=&quot;text-[10px] text-slate-400 font-bold font-mono&quot;&gt;(What friends pay)&lt;/span&gt;
+                  &lt;/div&gt;
+                  &lt;div className=&quot;relative&quot;&gt;
+                    &lt;DollarSign className=&quot;absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500&quot; /&gt;
+                    &lt;input
+                      id=&quot;input-selling-unit-price&quot;
+                      type=&quot;number&quot;
+                      step=&quot;0.01&quot;
+                      value={formData.sellingPrice}
+                      onChange={(e) =&gt; {
+                        const val = parseFloat(e.target.value) || 0;
+                        const updated = { ...formData, sellingPrice: val };
+                        updateData(updated);
+                      }}
+                      className=&quot;w-full glass-input focus:bg-white/90 focus:border-amber-500 rounded-xl pl-9 pr-4 py-2 text-xs font-semibold outline-hidden text-slate-850&quot;
+                    /&gt;
+                  &lt;/div&gt;
+                &lt;/div&gt;
+
+                {/* Dream Big Interactive Slider */}
+                &lt;div className=&quot;bg-indigo-500/5 border border-indigo-500/10 rounded-2xl p-4&quot;&gt;
+                  &lt;div className=&quot;flex justify-between items-center mb-1&quot;&gt;
+                    &lt;label className=&quot;text-[10px] font-black text-indigo-700 uppercase tracking-wider&quot;&gt;
+                      3. Project 1st Month Sales goal:
+                    &lt;/label&gt;
+                    &lt;span className=&quot;text-[10px] font-black text-indigo-700 bg-indigo-500/10 px-2.5 py-0.5 rounded-full&quot;&gt;
+                      {itemsProjected} items
+                    &lt;/span&gt;
+                  &lt;/div&gt;
+                  &lt;input
+                    id=&quot;slider-sales-projection&quot;
+                    type=&quot;range&quot;
+                    min=&quot;10&quot;
+                    max=&quot;500&quot;
+                    step=&quot;10&quot;
+                    value={itemsProjected}
+                    onChange={(e) =&gt; setItemsProjected(parseInt(e.target.value))}
+                    className=&quot;w-full accent-indigo-600 h-2 bg-indigo-200/50 rounded-full cursor-pointer mt-3&quot;
+                  /&gt;
+                  &lt;p className=&quot;text-[10px] text-indigo-900/60 leading-tight mt-2 font-bold&quot;&gt;
+                    Slide to simulate selling more units! See how volume builds serious profits.
+                  &lt;/p&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+
+              {/* Calculator Output Display board */}
+              &lt;div className=&quot;md:col-span-6 bg-slate-950/80 backdrop-blur-md text-white rounded-3xl p-5 border border-white/10 flex flex-col justify-between shadow-lg&quot;&gt;
+                &lt;div&gt;
+                  &lt;span className=&quot;text-[9px] font-bold text-amber-400 uppercase tracking-widest block&quot;&gt;
+                    📊 Live Profit Calc Simulator
+                  &lt;/span&gt;
+
+                  &lt;div className=&quot;grid grid-cols-2 gap-4 mt-4 border-b border-white/10 pb-3.5&quot;&gt;
+                    &lt;div&gt;
+                      &lt;p className=&quot;text-[10px] text-slate-505 font-bold uppercase&quot;&gt;Profit Per Item&lt;/p&gt;
+                      &lt;p className=&quot;text-lg font-black text-emerald-400 mt-0.5&quot;&gt;
+                        ${singleProfit &gt; 0 ? singleProfit : &#x27;0.00&#x27;}
+                      &lt;/p&gt;
+                    &lt;/div&gt;
+                    &lt;div&gt;
+                      &lt;p className=&quot;text-[10px] text-slate-505 font-bold uppercase&quot;&gt;Profit Margin&lt;/p&gt;
+                      &lt;p className=&quot;text-lg font-black text-amber-400 mt-0.5&quot;&gt;
+                        {profitMargin &gt; 0 ? profitMargin : 0}%
+                      &lt;/p&gt;
+                    &lt;/div&gt;
+                  &lt;/div&gt;
+
+                  {/* Bulk projections */}
+                  &lt;div className=&quot;space-y-2 mt-4 text-[11px]&quot;&gt;
+                    &lt;div className=&quot;flex justify-between items-center&quot;&gt;
+                      &lt;span className=&quot;text-slate-400 font-medium&quot;&gt;Total Business Revenue:&lt;/span&gt;
+                      &lt;span className=&quot;font-mono text-slate-100 font-bold&quot;&gt;${totalRevenue}&lt;/span&gt;
+                    &lt;/div&gt;
+
+                    &lt;div className=&quot;flex justify-between items-center&quot;&gt;
+                      &lt;span className=&quot;text-slate-400 font-medium&quot;&gt;Total Material Costs:&lt;/span&gt;
+                      &lt;span className=&quot;font-mono text-rose-400&quot;&gt;-${totalCost}&lt;/span&gt;
+                    &lt;/div&gt;
+
+                    &lt;div className=&quot;flex justify-between items-center text-xs pt-2 border-t border-dashed border-white/10&quot;&gt;
+                      &lt;span className=&quot;font-semibold text-amber-200 uppercase tracking-wider&quot;&gt;TOTAL 1st MONTH profit:&lt;/span&gt;
+                      &lt;span className=&quot;font-mono font-black text-xl text-emerald-400&quot;&gt;${totalProfit &gt; 0 ? totalProfit : &#x27;0.00&#x27;}&lt;/span&gt;
+                    &lt;/div&gt;
+                  &lt;/div&gt;
+                &lt;/div&gt;
+
+                {/* Simulated achievement milestone */}
+                &lt;div className=&quot;bg-white/15 border border-white/10 rounded-2xl p-3.5 mt-4 flex items-start gap-2.5&quot;&gt;
+                  &lt;span className=&quot;text-2xl pt-1 leading-none&quot;&gt;{milestoneIcon}&lt;/span&gt;
+                  &lt;div&gt;
+                    &lt;h5 className=&quot;text-[10px] text-emerald-400 font-black uppercase tracking-wider leading-none&quot;&gt;
+                      {projectedMilestone}
+                    &lt;/h5&gt;
+                    &lt;p className=&quot;text-[10px] text-slate-350 leading-tight mt-1 font-semibold&quot;&gt;
+                      {milestoneDesc}
+                    &lt;/p&gt;
+                  &lt;/div&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+
+            {/* Next P button */}
+            &lt;div className=&quot;flex justify-between items-center border-t border-indigo-200/40 pt-5 mt-8&quot;&gt;
+              &lt;span className=&quot;text-[10px] text-slate-400 font-extrabold uppercase&quot;&gt;Step 2 of 4 completed&lt;/span&gt;
+              &lt;button
+                id=&quot;btn-pricing-done&quot;
+                onClick={onNext}
+                className=&quot;bg-gradient-to-r from-slate-900 to-slate-950 text-white font-extrabold text-xs px-5 py-2.5 rounded-xl hover:opacity-95 transition-all flex items-center gap-1.5 shadow-xs cursor-pointer&quot;
+              &gt;
+                Onward to Placement (P3) 🎉
+              &lt;/button&gt;
+            &lt;/div&gt;
+          &lt;/motion.div&gt;
+        )}
+
+        {/* P3: Place Workspace */}
+        {activeP === &#x27;place&#x27; &amp;&amp; (
+          &lt;motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }}&gt;
+            &lt;span className=&quot;text-[10px] font-black text-blue-700 bg-blue-500/10 px-2.5 py-1 rounded-full uppercase tracking-wider border border-blue-500/10&quot;&gt;
+              The Placement Strategy (P3)
+            &lt;/span&gt;
+            &lt;h4 className=&quot;text-xl font-extrabold text-slate-850 mt-2 font-display&quot;&gt;Where will you showcase your goods?&lt;/h4&gt;
+            &lt;p className=&quot;text-xs text-slate-500 mt-1 leading-relaxed font-medium&quot;&gt;
+              Place is where customers find and buy your product. If you are selling cupcakes, school dances are perfect!
+              If you build mobile apps, the App Store is key. Choose your distribution avenues below.
+            &lt;/p&gt;
+
+            &lt;div className=&quot;space-y-5 mt-6&quot;&gt;
+              &lt;div&gt;
+                &lt;p className=&quot;text-[10px] font-black text-slate-400 tracking-wider uppercase bg-slate-100/45 px-2.5 py-0.5 rounded-full inline-block mb-3&quot;&gt;
+                  IDEAS CHECKLIST (TAP TO SELECT):
+                &lt;/p&gt;
+
+                &lt;div className=&quot;grid grid-cols-1 md:grid-cols-2 gap-3.5&quot;&gt;
+                  {placeOptions.map((opt) =&gt; {
+                    const isSelected = formData.placesToSell.includes(opt.label);
+
+                    return (
+                      &lt;button
+                        key={opt.id}
+                        id={`place-toggle-${opt.id}`}
+                        onClick={() =&gt; togglePlace(opt.label)}
+                        className={`text-left p-4 rounded-2xl border transition-all flex items-start gap-3.5 cursor-pointer ${
+                          isSelected
+                            ? &#x27;bg-white/80 border-blue-400 text-blue-955 shadow-xs&#x27;
+                            : &#x27;bg-white/30 border-white/35 hover:bg-white/50 text-slate-800&#x27;
+                        }`}
+                      &gt;
+                        &lt;div
+                          className={`w-6 h-6 rounded-full border flex items-center justify-center shrink-0 mt-0.5 transition-all ${
+                            isSelected ? &#x27;border-blue-500 bg-blue-500 text-white&#x27; : &#x27;border-slate-300 bg-white/40&#x27;
+                          }`}
+                        &gt;
+                          {isSelected &amp;&amp; &lt;Check className=&quot;w-3.5 h-3.5&quot; /&gt;}
+                        &lt;/div&gt;
+                        &lt;div&gt;
+                          &lt;h5 className=&quot;text-[13px] font-black leading-tight text-slate-850&quot;&gt;
+                            {opt.label.split(&#x27; &#x27;).slice(1).join(&#x27; &#x27;)}
+                          &lt;/h5&gt;
+                          &lt;p className=&quot;text-[11px] text-slate-500 font-bold mt-1 leading-snug&quot;&gt;
+                            {opt.desc}
+                          &lt;/p&gt;
+                        &lt;/div&gt;
+                      &lt;/button&gt;
+                    );
+                  })}
+                &lt;/div&gt;
+              &lt;/div&gt;
+
+              {/* Custom Input Field for Placement */}
+              &lt;div className=&quot;bg-white/20 border border-white/35 rounded-2xl p-5&quot;&gt;
+                &lt;label className=&quot;block text-[11px] font-black text-slate-500 uppercase tracking-widest mb-1&quot;&gt;
+                  ✍️ Or enter custom places you plan to distribute or sell:
+                &lt;/label&gt;
+                &lt;div className=&quot;flex gap-2 mt-3&quot;&gt;
+                  &lt;input
+                    id=&quot;input-custom-place&quot;
+                    type=&quot;text&quot;
+                    value={newCustomPlace}
+                    onChange={(e) =&gt; setNewCustomPlace(e.target.value)}
+                    placeholder=&quot;e.g. Local sports center, community yard fair, friend&#x27;s website...&quot;
+                    className=&quot;flex-1 glass-input focus:bg-white/90 focus:border-blue-500 rounded-xl px-4 py-2 text-xs font-semibold outline-hidden text-slate-800&quot;
+                    onKeyDown={(e) =&gt; e.key === &#x27;Enter&#x27; &amp;&amp; handleAddCustomPlace()}
+                  /&gt;
+                  &lt;button
+                    id=&quot;btn-add-custom-place&quot;
+                    type=&quot;button&quot;
+                    onClick={handleAddCustomPlace}
+                    className=&quot;bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs px-4 rounded-xl flex items-center gap-1 active:scale-95 transition-all shadow-xs cursor-pointer&quot;
+                  &gt;
+                    &lt;Plus className=&quot;w-4 h-4&quot; /&gt; Add
+                  &lt;/button&gt;
+                &lt;/div&gt;
+
+                {/* List dynamically added places */}
+                &lt;div className=&quot;flex flex-wrap gap-2 mt-4&quot;&gt;
+                  {formData.placesToSell.filter(p =&gt; !placeOptions.some(opt =&gt; opt.label === p)).length === 0 ? (
+                    &lt;p className=&quot;text-xs text-slate-400 font-medium italic&quot;&gt;No custom places added yet. Add one above!&lt;/p&gt;
+                  ) : (
+                    formData.placesToSell.filter(p =&gt; !placeOptions.some(opt =&gt; opt.label === p)).map((place, idx) =&gt; (
+                      &lt;span
+                        key={idx}
+                        className=&quot;bg-white/80 text-blue-900 border border-blue-400/30 text-xs font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5 shadow-xs&quot;
+                      &gt;
+                        &lt;Check className=&quot;w-3.5 h-3.5 text-blue-600&quot; /&gt;
+                        {place}
+                        &lt;button
+                          id={`btn-remove-custom-place-${idx}`}
+                          onClick={() =&gt; {
+                            const updated = {
+                              ...formData,
+                              placesToSell: formData.placesToSell.filter((p) =&gt; p !== place),
+                            };
+                            updateData(updated);
+                          }}
+                          className=&quot;hover:text-rose-500 ml-1 font-extrabold text-xs cursor-pointer&quot;
+                        &gt;
+                          ×
+                        &lt;/button&gt;
+                      &lt;/span&gt;
+                    ))
+                  )}
+                &lt;/div&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+
+            {/* Next P button */}
+            &lt;div className=&quot;flex justify-between items-center border-t border-indigo-200/40 pt-5 mt-8&quot;&gt;
+              &lt;span className=&quot;text-[10px] text-slate-400 font-extrabold uppercase&quot;&gt;Step 3 of 4 completed&lt;/span&gt;
+              &lt;button
+                id=&quot;btn-place-done&quot;
+                onClick={onNext}
+                className=&quot;bg-gradient-to-r from-slate-900 to-slate-950 text-white font-extrabold text-xs px-5 py-2.5 rounded-xl hover:opacity-95 transition-all flex items-center gap-1.5 shadow-xs cursor-pointer&quot;
+              &gt;
+                Onward to Promotion (P4) 🎉
+              &lt;/button&gt;
+            &lt;/div&gt;
+          &lt;/motion.div&gt;
+        )}
+
+        {/* P4: Promotion Workspace */}
+        {activeP === &#x27;promotion&#x27; &amp;&amp; (
+          &lt;motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }}&gt;
+            &lt;span className=&quot;text-[10px] font-black text-pink-700 bg-pink-500/10 px-2.5 py-1 rounded-full uppercase tracking-wider border border-pink-500/10&quot;&gt;
+              The Promotion Buzzer (P4)
+            &lt;/span&gt;
+            &lt;h4 className=&quot;text-xl font-extrabold text-slate-850 mt-2 font-display&quot;&gt;How will your audience learn about you?&lt;/h4&gt;
+            &lt;p className=&quot;text-xs text-slate-500 mt-1 leading-relaxed font-medium&quot;&gt;
+              Promotion is getting the word out! Let&#x27;s choose the clever, exciting practices that build hype
+              among classmates, youth groups, and teachers. Toggle our favorite ideas or write your own custom plan.
+            &lt;/p&gt;
+
+            &lt;div className=&quot;space-y-6 mt-6&quot;&gt;
+              {/* Part 1: How are you going to promote it (Advertising &amp; Promotion Plan) */}
+              &lt;div className=&quot;bg-white/20 border border-white/35 rounded-2xl p-5 space-y-4&quot;&gt;
+                &lt;div&gt;
+                  &lt;span className=&quot;text-[10.5px] font-black text-pink-700 bg-pink-500/10 px-2.5 py-1 rounded-full uppercase tracking-wider&quot;&gt;
+                    Part 1: Your Advertising &amp; Promotion Plan
+                  &lt;/span&gt;
+                  &lt;p className=&quot;text-[11px] text-slate-500 mt-2 font-semibold&quot;&gt;
+                    Define the fun activities, codes, giveaways, or posters you will print or announce:
+                  &lt;/p&gt;
+                &lt;/div&gt;
+
+                {/* Part 1 Hints Checklist */}
+                &lt;div className=&quot;grid grid-cols-1 md:grid-cols-2 gap-3 mt-1&quot;&gt;
+                  {promoPlanOptions.map((opt) =&gt; {
+                    const isSelected = formData.promoStrategies.includes(opt.label);
+                    return (
+                      &lt;button
+                        key={opt.id}
+                        id={`promo-plan-toggle-${opt.id}`}
+                        onClick={() =&gt; togglePromoPlan(opt.label)}
+                        className={`text-left p-3.5 rounded-xl border transition-all flex items-start gap-3 cursor-pointer ${
+                          isSelected
+                            ? &#x27;bg-white/80 border-pink-400 text-pink-955 shadow-xs&#x27;
+                            : &#x27;bg-white/10 border-white/30 hover:bg-white/30 text-slate-800&#x27;
+                        }`}
+                      &gt;
+                        &lt;div
+                          className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 mt-0.5 transition-all ${
+                            isSelected ? &#x27;border-pink-500 bg-pink-500 text-white&#x27; : &#x27;border-slate-300 bg-white/40&#x27;
+                          }`}
+                        &gt;
+                          {isSelected &amp;&amp; &lt;Check className=&quot;w-3.5 h-3.5&quot; /&gt;}
+                        &lt;/div&gt;
+                        &lt;div&gt;
+                          &lt;h5 className=&quot;text-[12px] font-black leading-tight text-slate-850&quot;&gt;
+                            {opt.label.split(&#x27; &#x27;).slice(1).join(&#x27; &#x27;)}
+                          &lt;/h5&gt;
+                          &lt;p className=&quot;text-[10px] text-slate-500 font-bold mt-1 leading-snug&quot;&gt;
+                            {opt.desc}
+                          &lt;/p&gt;
+                        &lt;/div&gt;
+                      &lt;/button&gt;
+                    );
+                  })}
+                &lt;/div&gt;
+
+                {/* Part 1 Custom input */}
+                &lt;div className=&quot;pt-2 border-t border-dashed border-pink-200/20&quot;&gt;
+                  &lt;label className=&quot;block text-[10px] font-black text-slate-550 uppercase tracking-widest mb-1.5&quot;&gt;
+                    ✍️ Or add custom advertising or promotional ideas:
+                  &lt;/label&gt;
+                  &lt;div className=&quot;flex gap-2&quot;&gt;
+                    &lt;input
+                      id=&quot;input-custom-promo-plan&quot;
+                      type=&quot;text&quot;
+                      value={newCustomPromoPlan}
+                      onChange={(e) =&gt; setNewCustomPromoPlan(e.target.value)}
+                      placeholder=&quot;e.g. Design customized t-shirts to wear during lunch, offer a scavenger hunt...&quot;
+                      className=&quot;flex-1 glass-input focus:bg-white/90 focus:border-pink-400 rounded-xl px-4 py-2 text-xs font-semibold outline-hidden text-slate-800&quot;
+                      onKeyDown={(e) =&gt; e.key === &#x27;Enter&#x27; &amp;&amp; handleAddCustomPromoPlan()}
+                    /&gt;
+                    &lt;button
+                      id=&quot;btn-add-custom-promo-plan&quot;
+                      type=&quot;button&quot;
+                      onClick={handleAddCustomPromoPlan}
+                      className=&quot;bg-pink-550 hover:bg-pink-600 text-white font-extrabold text-xs px-4 rounded-xl flex items-center gap-1 active:scale-95 transition-all shadow-xs cursor-pointer&quot;
+                    &gt;
+                      &lt;Plus className=&quot;w-4 h-4&quot; /&gt; Add
+                    &lt;/button&gt;
+                  &lt;/div&gt;
+
+                  {/* Display Part 1 custom tags */}
+                  &lt;div className=&quot;flex flex-wrap gap-2 mt-3.5&quot;&gt;
+                    {formData.promoStrategies.filter(p =&gt; !promoPlanOptions.some(opt =&gt; opt.label === p)).length === 0 ? (
+                      &lt;p className=&quot;text-[11px] text-slate-405 font-semibold italic&quot;&gt;No custom advertisement plans added yet.&lt;/p&gt;
+                    ) : (
+                      formData.promoStrategies.filter(p =&gt; !promoPlanOptions.some(opt =&gt; opt.label === p)).map((promo, idx) =&gt; (
+                        &lt;span
+                          key={idx}
+                          className=&quot;bg-white/85 text-pink-900 border border-pink-300/30 text-xs font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5 shadow-xs&quot;
+                        &gt;
+                          &lt;Check className=&quot;w-3.5 h-3.5 text-pink-600&quot; /&gt;
+                          {promo}
+                          &lt;button
+                            id={`btn-remove-custom-promo-plan-${idx}`}
+                            onClick={() =&gt; {
+                              const updated = {
+                                ...formData,
+                                promoStrategies: formData.promoStrategies.filter((p) =&gt; p !== promo),
+                              };
+                              updateData(updated);
+                            }}
+                            className=&quot;hover:text-rose-500 ml-1 font-extrabold text-xs cursor-pointer&quot;
+                          &gt;
+                            ×
+                          &lt;/button&gt;
+                        &lt;/span&gt;
+                      ))
+                    )}
+                  &lt;/div&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+
+              {/* Part 2: Where are you going to promote it (Marketing Channels) */}
+              &lt;div className=&quot;bg-white/20 border border-white/35 rounded-2xl p-5 space-y-4&quot;&gt;
+                &lt;div&gt;
+                  &lt;span className=&quot;text-[10.5px] font-black text-indigo-700 bg-indigo-500/10 px-2.5 py-1 rounded-full uppercase tracking-wider&quot;&gt;
+                    Part 2: Your Core Marketing Channels
+                  &lt;/span&gt;
+                  &lt;p className=&quot;text-[11px] text-slate-500 mt-2 font-semibold&quot;&gt;
+                    Choose or enter where you will distribute the news (online grids, community slots, forums):
+                  &lt;/p&gt;
+                &lt;/div&gt;
+
+                {/* Part 2 Hints Checklist */}
+                &lt;div className=&quot;grid grid-cols-1 md:grid-cols-2 gap-3 mt-1&quot;&gt;
+                  {promoChannelOptions.map((opt) =&gt; {
+                    const isSelected = (formData.promoChannels || []).includes(opt.label);
+                    return (
+                      &lt;button
+                        key={opt.id}
+                        id={`promo-channel-toggle-${opt.id}`}
+                        onClick={() =&gt; togglePromoChannel(opt.label)}
+                        className={`text-left p-3.5 rounded-xl border transition-all flex items-start gap-3 cursor-pointer ${
+                          isSelected
+                            ? &#x27;bg-white/80 border-indigo-400 text-indigo-955 shadow-xs&#x27;
+                            : &#x27;bg-white/10 border-white/30 hover:bg-white/30 text-slate-800&#x27;
+                        }`}
+                      &gt;
+                        &lt;div
+                          className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 mt-0.5 transition-all ${
+                            isSelected ? &#x27;border-indigo-500 bg-indigo-500 text-white&#x27; : &#x27;border-slate-300 bg-white/40&#x27;
+                          }`}
+                        &gt;
+                          {isSelected &amp;&amp; &lt;Check className=&quot;w-3.5 h-3.5&quot; /&gt;}
+                        &lt;/div&gt;
+                        &lt;div&gt;
+                          &lt;h5 className=&quot;text-[12px] font-black leading-tight text-slate-850&quot;&gt;
+                            {opt.label.split(&#x27; &#x27;).slice(1).join(&#x27; &#x27;)}
+                          &lt;/h5&gt;
+                          &lt;p className=&quot;text-[10px] text-slate-505 font-bold mt-1 leading-snug&quot;&gt;
+                            {opt.desc}
+                          &lt;/p&gt;
+                        &lt;/div&gt;
+                      &lt;/button&gt;
+                    );
+                  })}
+                &lt;/div&gt;
+
+                {/* Part 2 Custom input */}
+                &lt;div className=&quot;pt-2 border-t border-dashed border-indigo-200/20&quot;&gt;
+                  &lt;label className=&quot;block text-[10px] font-black text-slate-550 uppercase tracking-widest mb-1.5&quot;&gt;
+                    ✍️ Or add custom marketing channels:
+                  &lt;/label&gt;
+                  &lt;div className=&quot;flex gap-2&quot;&gt;
+                    &lt;input
+                      id=&quot;input-custom-promo-channel&quot;
+                      type=&quot;text&quot;
+                      value={newCustomPromoChannel}
+                      onChange={(e) =&gt; setNewCustomPromoChannel(e.target.value)}
+                      placeholder=&quot;e.g. Grandma&#x27;s local gardening newsletter, library corkboard...&quot;
+                      className=&quot;flex-1 glass-input focus:bg-white/90 focus:border-indigo-400 rounded-xl px-4 py-2 text-xs font-semibold outline-hidden text-slate-800&quot;
+                      onKeyDown={(e) =&gt; e.key === &#x27;Enter&#x27; &amp;&amp; handleAddCustomPromoChannel()}
+                    /&gt;
+                    &lt;button
+                      id=&quot;btn-add-custom-promo-channel&quot;
+                      type=&quot;button&quot;
+                      onClick={handleAddCustomPromoChannel}
+                      className=&quot;bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs px-4 rounded-xl flex items-center gap-1 active:scale-95 transition-all shadow-xs cursor-pointer&quot;
+                    &gt;
+                      &lt;Plus className=&quot;w-4 h-4&quot; /&gt; Add
+                    &lt;/button&gt;
+                  &lt;/div&gt;
+
+                  {/* Display Part 2 custom tags */}
+                  &lt;div className=&quot;flex flex-wrap gap-2 mt-3.5&quot;&gt;
+                    {(formData.promoChannels || []).filter(c =&gt; !promoChannelOptions.some(opt =&gt; opt.label === c)).length === 0 ? (
+                      &lt;p className=&quot;text-[11px] text-slate-405 font-semibold italic&quot;&gt;No custom marketing channels added yet.&lt;/p&gt;
+                    ) : (
+                      (formData.promoChannels || []).filter(c =&gt; !promoChannelOptions.some(opt =&gt; opt.label === c)).map((channel, idx) =&gt; (
+                        &lt;span
+                          key={idx}
+                          className=&quot;bg-white/85 text-indigo-900 border border-indigo-300/30 text-xs font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5 shadow-xs&quot;
+                        &gt;
+                          &lt;Check className=&quot;w-3.5 h-3.5 text-indigo-600&quot; /&gt;
+                          {channel}
+                          &lt;button
+                            id={`btn-remove-custom-promo-channel-${idx}`}
+                            onClick={() =&gt; {
+                              const currentChannels = formData.promoChannels || [];
+                              const updated = {
+                                ...formData,
+                                promoChannels: currentChannels.filter((c) =&gt; c !== channel),
+                              };
+                              updateData(updated);
+                            }}
+                            className=&quot;hover:text-rose-500 ml-1 font-extrabold text-xs cursor-pointer&quot;
+                          &gt;
+                            ×
+                          &lt;/button&gt;
+                        &lt;/span&gt;
+                      ))
+                    )}
+                  &lt;/div&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+
+            {/* Finish master strategy button */}
+            &lt;div className=&quot;flex justify-between items-center border-t border-indigo-200/40 pt-5 mt-8&quot;&gt;
+              &lt;span className=&quot;text-[10px] text-slate-400 font-extrabold uppercase&quot;&gt;Step 4 of 4 completed&lt;/span&gt;
+              &lt;button
+                id=&quot;btn-4ps-done&quot;
+                onClick={onNext}
+                className=&quot;bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 font-extrabold text-sm text-white px-6 py-3 rounded-2xl flex items-center justify-center gap-1.5 shadow-md active:scale-95 transition-all cursor-pointer animate-pulse&quot;
+              &gt;
+                Complete Master 4Ps Blueprint! 🏆
+              &lt;/button&gt;
+            &lt;/div&gt;
+          &lt;/motion.div&gt;
+        )}
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+</pre>
+<hr><h2>src/components/FinalPoster.tsx</h2><pre>import React, { useRef, useState } from &#x27;react&#x27;;
+import { MarketingPlanState } from &#x27;../types&#x27;;
+import { Award, Share2, Printer, RotateCcw, Copy, Check, Sparkles, AlertCircle } from &#x27;lucide-react&#x27;;
+import { motion, AnimatePresence } from &#x27;motion/react&#x27;;
+
+const renderMarketingItem = (item: string) =&gt; {
+  const tokens = item.split(&#x27; &#x27;);
+  if (tokens.length &gt; 1) {
+    const firstToken = tokens[0];
+    const isEmoji = /[\uD800-\uDFFF\u2600-\u27BF]/.test(firstToken) || (firstToken.length &gt; 0 &amp;&amp; firstToken.charCodeAt(0) &gt; 127);
+    if (isEmoji) {
+      return tokens.slice(1).join(&#x27; &#x27;);
+    }
+  }
+  return item;
+};
+
+interface FinalPosterProps {
+  plan: MarketingPlanState;
+  onReset: () =&gt; void;
+  presetEmoji: string;
+}
+
+export default function FinalPoster({
+  plan,
+  onReset,
+  presetEmoji,
+}: FinalPosterProps) {
+  const [copied, setCopied] = useState(false);
+  const printAreaRef = useRef&lt;HTMLDivElement&gt;(null);
+
+  const handlePrint = () =&gt; {
+    window.print();
+  };
+
+  const handleCopyToClipboard = () =&gt; {
+    const textToCopy = `
+=========================================
+🚀 ${plan.productTitle.toUpperCase()} - MARKETING PLAN 🚀
+=========================================
+Concept: ${plan.productDescription}
+
+-----------------------------------------
+🔍 TARGET CUSTOMER SEGMENT (Hero Profiler)
+-----------------------------------------
+• Hero Character Name: ${plan.segmentation.heroName || &#x27;Not drafted&#x27;}
+• Targets Age: ${plan.segmentation.heroAge} years old
+• Sweet Hobby: ${plan.segmentation.heroHobby || &#x27;Not drafted&#x27;}
+• Main Struggle: ${plan.segmentation.heroPainPoint || &#x27;Not drafted&#x27;}
+• Where they gather: ${plan.segmentation.heroHangout || &#x27;Not drafted&#x27;}
+
+-----------------------------------------
+🎯 BRAND POSITIONING MAD LIBS
+-----------------------------------------
+&quot;Our business is designed for ${plan.positioning.targetHero || &#x27;(Audience)&#x27;} who are tired of ${plan.positioning.problem || &#x27;(Issue)&#x27;}. Unlike ${plan.positioning.competitor || &#x27;(Competitors)&#x27;}, we bring ${plan.positioning.uniqueFeature || &#x27;(Secret Sauce)&#x27;} because we strongly believe that ${plan.positioning.brandValue || &#x27;(Mission)&#x27;}.&quot;
+
+-----------------------------------------
+🛠️ THE 4PS MARKETING BLUEPRINT
+-----------------------------------------
+1. PRODUCT (What you sell):
+   - Packaging choice: ${plan.fourPs.productPackaging || &#x27;Not drafted&#x27;}
+   - Key attributes:
+     ${plan.fourPs.productFeatures.map((f) =&gt; `• ${f}`).join(&#x27;\n     &#x27;) || &#x27;• No specific entries yet.&#x27;}
+
+2. PRICE (What you earn):
+   - Costs per unit: $${plan.fourPs.costToMake}
+   - Retail target price: $${plan.fourPs.sellingPrice}
+   - Profit value per unit: $${Number(plan.fourPs.sellingPrice - plan.fourPs.costToMake).toFixed(2)}
+
+3. PLACE (Where you sell):
+   ${plan.fourPs.placesToSell.map((p) =&gt; `• ${renderMarketingItem(p)}`).join(&#x27;\n   &#x27;) || &#x27;• No placement slots targeted yet.&#x27;}
+
+4. PROMOTION (How you hype):
+   • Advertising &amp; Promo Strategy:
+     ${plan.fourPs.promoStrategies.map((pr) =&gt; `• ${renderMarketingItem(pr)}`).join(&#x27;\n     &#x27;) || &#x27;• No specific promotional plans yet.&#x27;}
+   • Core Marketing Channels:
+     ${(plan.fourPs.promoChannels || []).map((ch) =&gt; `• ${renderMarketingItem(ch)}`).join(&#x27;\n     &#x27;) || &#x27;• No specific channels targetted yet.&#x27;}
+=========================================
+Plan locked with Rank: Chief Marketing Officer (CMO) 👑
+=========================================
+    `;
+
+    navigator.clipboard.writeText(textToCopy);
+    setCopied(true);
+    setTimeout(() =&gt; setCopied(false), 2000);
+  };
+
+  return (
+    &lt;div className=&quot;space-y-6&quot;&gt;
+      {/* Upper Congrats Ribbon */}
+      &lt;div className=&quot;bg-linear-to-r from-emerald-500/90 via-indigo-600/95 to-pink-500/95 rounded-3xl p-6 text-white text-center shadow-xl relative overflow-hidden border border-white/20 backdrop-blur-sm&quot;&gt;
+        {/* Confetti stars bg glow */}
+        &lt;div className=&quot;absolute inset-0 bg-radial-to-t from-transparent to-slate-900/20&quot; /&gt;
+
+        &lt;div className=&quot;relative z-10 flex flex-col items-center gap-3&quot;&gt;
+          &lt;div className=&quot;w-16 h-16 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center text-4xl animate-bounce&quot;&gt;
+            🎉
+          &lt;/div&gt;
+          &lt;h2 className=&quot;text-2xl md:text-3xl font-black tracking-tight mt-1 font-display&quot;&gt;
+            CONGRATULATIONS, CHIEF MARKETING OFFICER!
+          &lt;/h2&gt;
+          &lt;p className=&quot;text-xs md:text-sm text-indigo-100 max-w-xl font-bold leading-relaxed&quot;&gt;
+            You completed every interactive planning puzzle. Your business plan is fully locked, loaded,
+            and ready to pitch to the judges panel!
+          &lt;/p&gt;
+
+          &lt;div className=&quot;flex flex-wrap gap-3 mt-4&quot;&gt;
+            &lt;button
+              id=&quot;btn-print-poster&quot;
+              onClick={handlePrint}
+              className=&quot;bg-white text-indigo-700 hover:bg-slate-50 font-black text-xs px-4.5 py-2.5 rounded-xl transition-all shadow-md flex items-center gap-1.5 cursor-pointer&quot;
+            &gt;
+              &lt;Printer className=&quot;w-4 h-4&quot; /&gt; Print / PDF Print
+            &lt;/button&gt;
+            &lt;button
+              id=&quot;btn-copy-markdown&quot;
+              onClick={handleCopyToClipboard}
+              className=&quot;bg-indigo-900/40 hover:bg-indigo-900/70 text-white border border-white/20 font-black text-xs px-4.5 py-2.5 rounded-xl transition-all shadow-md flex items-center gap-1.5 cursor-pointer&quot;
+            &gt;
+              {copied ? &lt;Check className=&quot;w-4 h-4 text-emerald-400&quot; /&gt; : &lt;Copy className=&quot;w-4 h-4&quot; /&gt;}
+              {copied ? &#x27;Copied Details!&#x27; : &#x27;Copy Markdown Text&#x27;}
+            &lt;/button&gt;
+            &lt;button
+              id=&quot;btn-reset-board&quot;
+              onClick={onReset}
+              className=&quot;bg-slate-950/40 hover:bg-slate-950/65 text-indigo-150 border border-white/10 font-black text-xs px-4.5 py-2.5 rounded-xl transition-all shadow-md flex items-center gap-1.5 cursor-pointer&quot;
+            &gt;
+              &lt;RotateCcw className=&quot;w-4 h-4&quot; /&gt; Start New Pitch
+            &lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      {/* Main Print Wrapper Block */}
+      &lt;div
+        ref={printAreaRef}
+        className=&quot;glass-card print:bg-white rounded-3xl border border-white/65 p-6 md:p-8 shadow-xl print:shadow-none print:border-none relative z-15&quot;
+      &gt;
+        {/* Certificate Watermark Stamp */}
+        &lt;div className=&quot;absolute top-10 right-10 opacity-5 select-none text-[80px] font-black tracking-tighter text-indigo-950 uppercase rotate-12 hidden md:block print:hidden&quot;&gt;
+          CMO PITCH
+        &lt;/div&gt;
+
+        {/* Poster Grid Board */}
+        &lt;div className=&quot;space-y-8&quot;&gt;
+          {/* Header of Poster */}
+          &lt;div className=&quot;text-center pb-6 border-b-4 border-slate-900&quot;&gt;
+            &lt;div className=&quot;flex justify-center text-5xl mb-2&quot;&gt;{presetEmoji || &#x27;🚀&#x27;}&lt;/div&gt;
+            &lt;h1 className=&quot;text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight&quot;&gt;
+              {plan.productTitle.toUpperCase()}
+            &lt;/h1&gt;
+            &lt;p className=&quot;text-slate-500 font-bold uppercase tracking-widest text-xs mt-1&quot;&gt;
+              Official Competitive Marketing Plan Blueprint
+            &lt;/p&gt;
+            &lt;p className=&quot;text-sm text-slate-600 font-medium max-w-2xl mx-auto mt-2 leading-relaxed italic&quot;&gt;
+              &quot;{plan.productDescription}&quot;
+            &lt;/p&gt;
+          &lt;/div&gt;
+
+          {/* Core Row 1: Target Hero Profile &amp; Mad Libs */}
+          &lt;div className=&quot;grid grid-cols-1 md:grid-cols-2 gap-6 relative z-10&quot;&gt;
+            {/* Box 1: Target Hero Segment */}
+            &lt;div className=&quot;bg-white/40 backdrop-blur-md border border-white/50 rounded-2xl p-5 relative overflow-hidden shadow-xs&quot;&gt;
+              &lt;span className=&quot;absolute top-0 right-0 bg-indigo-500/10 text-indigo-700 border-l border-b border-indigo-200/20 font-extrabold text-[9px] px-2.5 py-1 uppercase rounded-bl-xl tracking-widest&quot;&gt;
+                Target Customer
+              &lt;/span&gt;
+              &lt;h3 className=&quot;text-sm font-black text-indigo-950 flex items-center gap-1.5 border-b border-indigo-200/30 pb-2 mb-3 font-display&quot;&gt;
+                🔍 TARGET PROFILE CARD
+              &lt;/h3&gt;
+
+              &lt;div className=&quot;space-y-3 pt-1 text-xs text-slate-800&quot;&gt;
+                &lt;p&gt;
+                  &lt;strong className=&quot;text-slate-400 uppercase text-[9px] font-black tracking-wider block&quot;&gt;Hero character name:&lt;/strong&gt;
+                  &lt;span className=&quot;text-sm font-extrabold text-slate-850&quot;&gt;
+                    {plan.segmentation.heroName || &#x27;Unspecified&#x27;}
+                  &lt;/span&gt;
+                &lt;/p&gt;
+                &lt;p&gt;
+                  &lt;strong className=&quot;text-slate-400 uppercase text-[9px] font-black tracking-wider block&quot;&gt;Age bracket:&lt;/strong&gt;
+                  &lt;span className=&quot;text-sm font-extrabold text-slate-850&quot;&gt;{plan.segmentation.heroAge} years old&lt;/span&gt;
+                &lt;/p&gt;
+                &lt;p&gt;
+                  &lt;strong className=&quot;text-slate-400 uppercase text-[9px] font-black tracking-wider block&quot;&gt;Preferred pass-time hobby:&lt;/strong&gt;
+                  &lt;span className=&quot;text-sm font-extrabold text-slate-850&quot;&gt;
+                    {plan.segmentation.heroHobby || &#x27;Unspecified&#x27;}
+                  &lt;/span&gt;
+                &lt;/p&gt;
+                &lt;p&gt;
+                  &lt;strong className=&quot;text-slate-400 uppercase text-[9px] font-black tracking-wider block&quot;&gt;Primary struggle point:&lt;/strong&gt;
+                  &lt;span className=&quot;text-sm font-extrabold text-slate-850&quot;&gt;
+                    {plan.segmentation.heroPainPoint || &#x27;Unspecified&#x27;}
+                  &lt;/span&gt;
+                &lt;/p&gt;
+                &lt;p&gt;
+                  &lt;strong className=&quot;text-slate-400 uppercase text-[9px] font-black tracking-wider block&quot;&gt;Advertising hangar/media:&lt;/strong&gt;
+                  &lt;span className=&quot;text-sm font-extrabold text-slate-850&quot;&gt;
+                    {plan.segmentation.heroHangout || &#x27;Unspecified&#x27;}
+                  &lt;/span&gt;
+                &lt;/p&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+
+            {/* Box 2: Positioning Formula statement */}
+            &lt;div className=&quot;bg-white/40 backdrop-blur-md border border-white/50 rounded-2xl p-5 relative overflow-hidden shadow-xs&quot;&gt;
+              &lt;span className=&quot;absolute top-0 right-0 bg-yellow-500/10 text-amber-800 border-l border-b border-amber-200/20 font-extrabold text-[9px] px-2.5 py-1 uppercase rounded-bl-xl tracking-widest&quot;&gt;
+                Positioning
+              &lt;/span&gt;
+              &lt;h3 className=&quot;text-sm font-black text-amber-900 flex items-center gap-1.5 border-b border-amber-200/30 pb-2 mb-3 font-display&quot;&gt;
+                🎯 SECRET BRAND POSITIONING
+              &lt;/h3&gt;
+
+              &lt;div className=&quot;text-xs font-semibold tracking-wide text-slate-800 leading-relaxed font-sans space-y-3.5 pt-1&quot;&gt;
+                &lt;p&gt;
+                  &quot;Our business model is built exclusively for{&#x27; &#x27;}
+                  &lt;span className=&quot;bg-amber-100/60 text-amber-950 font-black px-1.5 py-0.5 rounded-lg border border-amber-200/30&quot;&gt;
+                    {plan.positioning.targetHero || &#x27;Unspecified Segment&#x27;}
+                  &lt;/span&gt;{&#x27; &#x27;}
+                  who struggle with daily{&#x27; &#x27;}
+                  &lt;span className=&quot;bg-indigo-100/60 text-indigo-950 font-black px-1.5 py-0.5 rounded-lg border border-indigo-200/30&quot;&gt;
+                    {plan.positioning.problem || &#x27;Unspecified Problem&#x27;}
+                  &lt;/span&gt;
+                  .&quot;
+                &lt;/p&gt;
+                &lt;p&gt;
+                  &quot;Unlike the main competitor brands, which provide{&#x27; &#x27;}
+                  &lt;span className=&quot;bg-pink-100/60 text-pink-950 font-black px-1.5 py-0.5 rounded-lg border border-pink-200/30&quot;&gt;
+                    {plan.positioning.competitor || &#x27;Unspecified Competitors&#x27;}
+                  &lt;/span&gt;
+                  , we offer{&#x27; &#x27;}
+                  &lt;span className=&quot;bg-emerald-100/60 text-emerald-950 font-black px-1.5 py-0.5 rounded-lg border border-emerald-200/30&quot;&gt;
+                    {plan.positioning.uniqueFeature || &#x27;Unspecified secret sauce&#x27;}
+                  &lt;/span&gt;{&#x27; &#x27;}
+                  because we strongly believe{&#x27; &#x27;}
+                  &lt;span className=&quot;bg-cyan-100/60 text-cyan-950 font-black px-1.5 py-0.5 rounded-lg border border-cyan-200/30&quot;&gt;
+                    {plan.positioning.brandValue || &#x27;Unspecified Values&#x27;}
+                  &lt;/span&gt;
+                  .&quot;
+                &lt;/p&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+
+          {/* Row 2: The 4Ps Strategy Grid */}
+          &lt;div className=&quot;border-t border-indigo-200/30 pt-7 relative z-10&quot;&gt;
+            &lt;h3 className=&quot;text-sm font-black text-indigo-950 uppercase tracking-widest text-center mb-6 font-display&quot;&gt;
+              🛠️ THE 4Ps MARKETING BLUEPRINT
+            &lt;/h3&gt;
+
+            &lt;div className=&quot;grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5&quot;&gt;
+              {/* P1: Product */}
+              &lt;div className=&quot;bg-white/40 backdrop-blur-md border border-white/50 rounded-2xl p-4.5 flex flex-col justify-between shadow-xs&quot;&gt;
+                &lt;div&gt;
+                  &lt;div className=&quot;flex justify-between items-center bg-emerald-500/10 text-emerald-800 border border-emerald-500/10 px-3 py-1 rounded-xl mb-4&quot;&gt;
+                    &lt;span className=&quot;text-[10px] font-black uppercase tracking-wider&quot;&gt;P1 • PRODUCT&lt;/span&gt;
+                    &lt;span className=&quot;text-xs&quot;&gt;💡&lt;/span&gt;
+                  &lt;/div&gt;
+
+                  &lt;p className=&quot;text-[9px] text-slate-400 font-black uppercase mt-1&quot;&gt;Design Packaging&lt;/p&gt;
+                  &lt;p className=&quot;text-xs font-extrabold text-slate-800 mt-1 bg-white/45 p-2.5 rounded-xl border border-white/40 leading-snug&quot;&gt;
+                    {plan.fourPs.productPackaging || &#x27;Not defined yet&#x27;}
+                  &lt;/p&gt;
+
+                  &lt;p className=&quot;text-[9px] text-slate-400 font-black uppercase mt-3.5 mb-1.5&quot;&gt;Top Features&lt;/p&gt;
+                  &lt;ul className=&quot;space-y-1.5 text-[11px] font-bold text-slate-700&quot;&gt;
+                    {plan.fourPs.productFeatures.length === 0 ? (
+                      &lt;li className=&quot;italic text-slate-400&quot;&gt;None defined.&lt;/li&gt;
+                    ) : (
+                      plan.fourPs.productFeatures.map((feat, idx) =&gt; (
+                        &lt;li key={idx} className=&quot;flex items-center gap-1 bg-white/30 px-2.5 py-1 rounded-lg border border-white/10 text-slate-800&quot;&gt;
+                          &lt;span className=&quot;text-emerald-500 font-bold&quot;&gt;•&lt;/span&gt;
+                          {feat}
+                        &lt;/li&gt;
+                      ))
+                    )}
+                  &lt;/ul&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+
+              {/* P2: Pricing */}
+              &lt;div className=&quot;bg-white/40 backdrop-blur-md border border-white/50 rounded-2xl p-4.5 flex flex-col justify-between shadow-xs&quot;&gt;
+                &lt;div&gt;
+                  &lt;div className=&quot;flex justify-between items-center bg-amber-500/10 text-amber-800 border border-amber-500/10 px-3 py-1 rounded-xl mb-4&quot;&gt;
+                    &lt;span className=&quot;text-[10px] font-black uppercase tracking-wider&quot;&gt;P2 • PRICE&lt;/span&gt;
+                    &lt;span className=&quot;text-xs&quot;&gt;💰&lt;/span&gt;
+                  &lt;/div&gt;
+
+                  &lt;div className=&quot;space-y-2 text-xs&quot;&gt;
+                    &lt;div className=&quot;flex justify-between&quot;&gt;
+                      &lt;span className=&quot;text-slate-400 font-bold uppercase text-[9px] tracking-wider&quot;&gt;Cost to create:&lt;/span&gt;
+                      &lt;span className=&quot;font-mono font-black text-slate-800&quot;&gt;${plan.fourPs.costToMake}&lt;/span&gt;
+                    &lt;/div&gt;
+                    &lt;div className=&quot;flex justify-between&quot;&gt;
+                      &lt;span className=&quot;text-slate-400 font-bold uppercase text-[9px] tracking-wider&quot;&gt;Mailing Price:&lt;/span&gt;
+                      &lt;span className=&quot;font-mono font-black text-slate-800&quot;&gt;${plan.fourPs.sellingPrice}&lt;/span&gt;
+                    &lt;/div&gt;
+                    &lt;div className=&quot;flex justify-between pt-1.5 border-t border-dashed border-slate-200/40&quot;&gt;
+                      &lt;span className=&quot;text-slate-500 font-bold uppercase text-[9px] tracking-wider&quot;&gt;Margin Profit:&lt;/span&gt;
+                      &lt;span className=&quot;font-mono font-black text-emerald-600&quot;&gt;
+                        +${Number(plan.fourPs.sellingPrice - plan.fourPs.costToMake).toFixed(2)}
+                      &lt;/span&gt;
+                    &lt;/div&gt;
+                  &lt;/div&gt;
+                &lt;/div&gt;
+
+                &lt;div className=&quot;bg-white/50 border border-white/40 p-2 text-center rounded-xl mt-4&quot;&gt;
+                  &lt;p className=&quot;text-[9px] text-slate-400 font-black uppercase&quot;&gt;Math Ratio Status&lt;/p&gt;
+                  &lt;p className=&quot;text-xs text-slate-700 font-extrabold mt-0.5&quot;&gt;
+                    {plan.fourPs.sellingPrice &gt; plan.fourPs.costToMake
+                      ? &#x27;✅ Safe Margin Approved!&#x27;
+                      : &#x27;⚠️ Unit Cost is Higher! Fix Prices!&#x27;}
+                  &lt;/p&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+
+              {/* P3: Place */}
+              &lt;div className=&quot;bg-white/40 backdrop-blur-md border border-white/50 rounded-2xl p-4.5 flex flex-col justify-between shadow-xs&quot;&gt;
+                &lt;div&gt;
+                  &lt;div className=&quot;flex justify-between items-center bg-blue-500/10 text-blue-800 border border-blue-500/10 px-3 py-1 rounded-xl mb-4&quot;&gt;
+                    &lt;span className=&quot;text-[10px] font-black uppercase tracking-wider&quot;&gt;P3 • PLACE&lt;/span&gt;
+                    &lt;span className=&quot;text-xs&quot;&gt;📍&lt;/span&gt;
+                  &lt;/div&gt;
+
+                  &lt;p className=&quot;text-[9px] text-slate-400 font-black uppercase mb-2&quot;&gt;Primary Sales Channels&lt;/p&gt;
+                  &lt;ul className=&quot;space-y-1.5 text-[11px] font-bold text-slate-700&quot;&gt;
+                    {plan.fourPs.placesToSell.length === 0 ? (
+                      &lt;li className=&quot;italic text-slate-400&quot;&gt;No channels targeted.&lt;/li&gt;
+                    ) : (
+                      plan.fourPs.placesToSell.map((p, idx) =&gt; (
+                        &lt;li key={idx} className=&quot;bg-white/30 px-2.5 py-1 rounded-lg border border-white/10 text-slate-800 break-words leading-tight&quot;&gt;
+                          &lt;span className=&quot;text-blue-500 font-bold mr-1&quot;&gt;✓&lt;/span&gt;
+                          {renderMarketingItem(p)}
+                        &lt;/li&gt;
+                      ))
+                    )}
+                  &lt;/ul&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+
+              {/* P4: Promotion */}
+              &lt;div className=&quot;bg-white/40 backdrop-blur-md border border-white/50 rounded-2xl p-4.5 flex flex-col justify-between shadow-xs&quot;&gt;
+                &lt;div&gt;
+                  &lt;div className=&quot;flex justify-between items-center bg-pink-500/10 text-pink-750 border border-pink-500/10 px-3 py-1 rounded-xl mb-4&quot;&gt;
+                    &lt;span className=&quot;text-[10px] font-black uppercase tracking-wider&quot;&gt;P4 • PROMOTION&lt;/span&gt;
+                    &lt;span className=&quot;text-xs&quot;&gt;📣&lt;/span&gt;
+                  &lt;/div&gt;
+
+                  {/* Advertising &amp; Promo Plan */}
+                  &lt;div className=&quot;mb-3&quot;&gt;
+                    &lt;p className=&quot;text-[9px] text-slate-400 font-black uppercase mb-1&quot;&gt;📣 Advertising &amp; Promo Plan&lt;/p&gt;
+                    &lt;ul className=&quot;space-y-1 text-[11.5px] font-bold text-slate-700&quot;&gt;
+                      {plan.fourPs.promoStrategies.length === 0 ? (
+                        &lt;li className=&quot;italic text-slate-400&quot;&gt;No activities selected.&lt;/li&gt;
+                      ) : (
+                        plan.fourPs.promoStrategies.map((p, idx) =&gt; (
+                          &lt;li key={idx} className=&quot;bg-white/30 px-2.5 py-1 rounded-lg border border-white/10 text-slate-800 break-words leading-tight&quot;&gt;
+                            &lt;span className=&quot;text-pink-500 font-bold mr-1&quot;&gt;✦&lt;/span&gt;
+                            {renderMarketingItem(p)}
+                          &lt;/li&gt;
+                        ))
+                      )}
+                    &lt;/ul&gt;
+                  &lt;/div&gt;
+
+                  {/* Marketing Channels */}
+                  &lt;div&gt;
+                    &lt;p className=&quot;text-[9px] text-slate-400 font-black uppercase mb-1&quot;&gt;📱 Marketing Channels&lt;/p&gt;
+                    &lt;ul className=&quot;space-y-1 text-[11.5px] font-bold text-slate-705&quot;&gt;
+                      {!plan.fourPs.promoChannels || plan.fourPs.promoChannels.length === 0 ? (
+                        &lt;li className=&quot;italic text-slate-400&quot;&gt;No channels targeted.&lt;/li&gt;
+                      ) : (
+                        plan.fourPs.promoChannels.map((p, idx) =&gt; (
+                          &lt;li key={idx} className=&quot;bg-white/30 px-2.5 py-1 rounded-lg border border-white/10 text-slate-800 break-words leading-tight&quot;&gt;
+                            &lt;span className=&quot;text-indigo-600 font-bold mr-1&quot;&gt;✓&lt;/span&gt;
+                            {renderMarketingItem(p)}
+                          &lt;/li&gt;
+                        ))
+                      )}
+                    &lt;/ul&gt;
+                  &lt;/div&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+
+          {/* Footer of Poster - Competition Seals */}
+          &lt;div className=&quot;border-t border-dashed border-indigo-200/40 pt-5 flex flex-col sm:flex-row justify-between items-center gap-3&quot;&gt;
+            &lt;div className=&quot;flex items-center gap-2&quot;&gt;
+              &lt;span className=&quot;text-xs font-bold text-slate-400&quot;&gt;OFFICIAL RECOGNITION:&lt;/span&gt;
+              &lt;span className=&quot;bg-white/50 border border-indigo-200/30 text-indigo-950 font-mono text-[9px] px-2 py-0.5 rounded font-black shadow-xs&quot;&gt;
+                LEVEL_CMO_APPROVED
+              &lt;/span&gt;
+            &lt;/div&gt;
+            &lt;p className=&quot;text-[11px] text-slate-405 font-bold leading-none&quot;&gt;
+              Generated via Launchpad Teen Marketing Planner
+            &lt;/p&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+</pre>
+<hr><h2>src/App.tsx</h2><pre>import React, { useState, useEffect } from &#x27;react&#x27;;
+import { MarketingPlanState, PresetBusiness, TargetHero, PositioningMadLibs, FourPsState } from &#x27;./types&#x27;;
+import { PRESETS, ALL_STEP_KEYS } from &#x27;./data&#x27;;
+import ProgressDashboard from &#x27;./components/ProgressDashboard&#x27;;
+import TargetHeroModule from &#x27;./components/TargetHeroModule&#x27;;
+import PositioningModule from &#x27;./components/PositioningModule&#x27;;
+import FourPsModule from &#x27;./components/FourPsModule&#x27;;
+import FinalPoster from &#x27;./components/FinalPoster&#x27;;
+import { Sparkles, Trophy, Lightbulb, Compass, Rocket, Smile, AlertCircle, ArrowRight, BookOpen, ArrowLeft } from &#x27;lucide-react&#x27;;
+import { motion, AnimatePresence } from &#x27;motion/react&#x27;;
+
+const LOCAL_STORAGE_KEY = &#x27;launchpad_teen_marketing_plan_v1&#x27;;
+
+const INITIAL_EMPTY_STATE: MarketingPlanState = {
+  id: &#x27;current_session_plan&#x27;,
+  presetKey: &#x27;&#x27;,
+  productTitle: &#x27;&#x27;,
+  productDescription: &#x27;&#x27;,
+  segmentation: {
+    heroName: &#x27;&#x27;,
+    heroAge: 12,
+    heroHobby: &#x27;&#x27;,
+    heroPainPoint: &#x27;&#x27;,
+    heroHangout: &#x27;&#x27;,
+  },
+  positioning: {
+    targetHero: &#x27;&#x27;,
+    problem: &#x27;&#x27;,
+    competitor: &#x27;&#x27;,
+    uniqueFeature: &#x27;&#x27;,
+    brandValue: &#x27;&#x27;,
+  },
+  fourPs: {
+    productFeatures: [],
+    productPackaging: &#x27;&#x27;,
+    costToMake: 1.0,
+    sellingPrice: 3.5,
+    placesToSell: [],
+    promoStrategies: [],
+    promoChannels: [],
+  },
+  completedSteps: [&#x27;setup&#x27;],
+};
+
+export default function App() {
+  const [activeStep, setActiveStep] = useState&lt;string&gt;(&#x27;setup&#x27;);
+  const [planState, setPlanState] = useState&lt;MarketingPlanState&gt;(INITIAL_EMPTY_STATE);
+  const [customTitle, setCustomTitle] = useState(&#x27;&#x27;);
+  const [customDesc, setCustomDesc] = useState(&#x27;&#x27;);
+  const [customCategory, setCustomCategory] = useState(&#x27;My Original Idea&#x27;);
+  const [activePreset, setActivePreset] = useState&lt;PresetBusiness | undefined&gt;(undefined);
+
+  // Load state from local storage on mount
+  useEffect(() =&gt; {
+    try {
+      const saved = localStorage.getItem(LOCAL_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved) as MarketingPlanState;
+        setPlanState(parsed);
+        if (parsed.presetKey) {
+          const match = PRESETS.find((p) =&gt; p.key === parsed.presetKey);
+          setActivePreset(match);
+        }
+        // Restore step
+        if (parsed.completedSteps.length &gt; 1) {
+          // Send them to the last done, or poster if everything completed
+          const lastIndex = parsed.completedSteps.length - 1;
+          const targetStep = parsed.completedSteps[lastIndex];
+          setActiveStep(targetStep);
+        } else {
+          setActiveStep(&#x27;setup&#x27;);
+        }
+      }
+    } catch (e) {
+      console.warn(&#x27;Error reloading previous plan state&#x27;, e);
+    }
+  }, []);
+
+  // Save changes to local storage helper
+  const handleSaveState = (updated: MarketingPlanState) =&gt; {
+    setPlanState(updated);
+    localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(updated));
+  };
+
+  // Launch a new session
+  const handleSelectPreset = (preset: PresetBusiness) =&gt; {
+    const initialized: MarketingPlanState = {
+      id: &#x27;current_session_plan&#x27;,
+      presetKey: preset.key,
+      productTitle: preset.title,
+      productDescription: preset.description,
+      segmentation: {
+        heroName: &#x27;&#x27;,
+        heroAge: 12,
+        heroHobby: &#x27;&#x27;,
+        heroPainPoint: &#x27;&#x27;,
+        heroHangout: &#x27;&#x27;,
+      },
+      positioning: {
+        targetHero: &#x27;&#x27;,
+        problem: &#x27;&#x27;,
+        competitor: &#x27;&#x27;,
+        uniqueFeature: &#x27;&#x27;,
+        brandValue: &#x27;&#x27;,
+      },
+      fourPs: {
+        productFeatures: [],
+        productPackaging: &#x27;&#x27;,
+        costToMake: preset.suggestedFourPs.costToMake || 1.5,
+        sellingPrice: preset.suggestedFourPs.sellingPrice || 4.5,
+        placesToSell: [],
+        promoStrategies: [],
+        promoChannels: [],
+      },
+      completedSteps: [&#x27;setup&#x27;, &#x27;segmentation&#x27;],
+    };
+
+    setActivePreset(preset);
+    handleSaveState(initialized);
+    setActiveStep(&#x27;segmentation&#x27;);
+  };
+
+  // Launch a custom business session
+  const handleLaunchCustomIdea = () =&gt; {
+    if (!customTitle.trim()) return;
+
+    const customPlan: MarketingPlanState = {
+      id: &#x27;current_session_plan&#x27;,
+      presetKey: &#x27;custom&#x27;,
+      productTitle: customTitle.trim(),
+      productDescription: customDesc.trim() || &#x27;A spectacular new teen-led product idea waiting to conquer the market!&#x27;,
+      segmentation: {
+        heroName: &#x27;&#x27;,
+        heroAge: 12,
+        heroHobby: &#x27;&#x27;,
+        heroPainPoint: &#x27;&#x27;,
+        heroHangout: &#x27;&#x27;,
+      },
+      positioning: {
+        targetHero: &#x27;&#x27;,
+        problem: &#x27;&#x27;,
+        competitor: &#x27;&#x27;,
+        uniqueFeature: &#x27;&#x27;,
+        brandValue: &#x27;&#x27;,
+      },
+      fourPs: {
+        productFeatures: [],
+        productPackaging: &#x27;&#x27;,
+        costToMake: 2.0,
+        sellingPrice: 5.0,
+        placesToSell: [],
+        promoStrategies: [],
+        promoChannels: [],
+      },
+      completedSteps: [&#x27;setup&#x27;, &#x27;segmentation&#x27;],
+    };
+
+    setActivePreset(undefined);
+    handleSaveState(customPlan);
+    setActiveStep(&#x27;segmentation&#x27;);
+  };
+
+  // Individual step saver proxies
+  const handleSaveSegmentation = (data: TargetHero) =&gt; {
+    const updated = { ...planState, segmentation: data };
+    handleSaveState(updated);
+  };
+
+  const handleSavePositioning = (data: PositioningMadLibs) =&gt; {
+    const updated = { ...planState, positioning: data };
+    handleSaveState(updated);
+  };
+
+  const handleSaveFourPs = (data: FourPsState) =&gt; {
+    const updated = { ...planState, fourPs: data };
+    handleSaveState(updated);
+  };
+
+  // Step locking transition
+  const handleCommitStep = (completedStepKey: string, nextStepKey: string) =&gt; {
+    // Merge step into completed array if missing
+    let completed = [...planState.completedSteps];
+    if (!completed.includes(completedStepKey)) {
+      completed.push(completedStepKey);
+    }
+    // Auto-advance
+    if (!completed.includes(nextStepKey)) {
+      completed.push(nextStepKey);
+    }
+
+    const updated = {
+      ...planState,
+      completedSteps: completed,
+    };
+    handleSaveState(updated);
+    setActiveStep(nextStepKey);
+  };
+
+  // Nav mapping helpers
+  const handleGoToStep = (stepKey: string) =&gt; {
+    if (planState.completedSteps.includes(stepKey) || stepKey === &#x27;setup&#x27;) {
+      setActiveStep(stepKey);
+    }
+  };
+
+  const handleResetSession = () =&gt; {
+    if (window.confirm(&#x27;Do you want to reset and design a brand new marketing plan? This cleans current data.&#x27;)) {
+      localStorage.removeItem(LOCAL_STORAGE_KEY);
+      setPlanState(INITIAL_EMPTY_STATE);
+      setActivePreset(undefined);
+      setCustomTitle(&#x27;&#x27;);
+      setCustomDesc(&#x27;&#x27;);
+      setActiveStep(&#x27;setup&#x27;);
+    }
+  };
+
+  // Determine current Preset Emoji
+  const getPresetEmoji = () =&gt; {
+    if (activePreset) return activePreset.emoji;
+    if (planState.presetKey === &#x27;custom&#x27;) return &#x27;🚀&#x27;;
+    return &#x27;💼&#x27;;
+  };
+
+  return (
+    &lt;div className=&quot;min-h-screen bg-linear-to-br from-[#ebf4ff] via-[#fdf2f8] to-[#f5f3ff] text-slate-800 antialiased font-sans flex flex-col justify-between relative overflow-hidden&quot;&gt;
+      {/* Frosted Glass background blobs */}
+      &lt;div className=&quot;absolute inset-0 pointer-events-none overflow-hidden z-0&quot;&gt;
+        &lt;div className=&quot;absolute -top-40 -left-40 w-96 h-96 rounded-full bg-pink-300/20 blur-3xl animate-float-1&quot; /&gt;
+        &lt;div className=&quot;absolute top-1/3 -right-20 w-80 h-80 rounded-full bg-indigo-300/15 blur-3xl animate-float-2&quot; /&gt;
+        &lt;div className=&quot;absolute -bottom-20 left-1/4 w-96 h-96 rounded-full bg-violet-300/25 blur-3xl animate-float-3&quot; /&gt;
+      &lt;/div&gt;
+
+      {/* Visual Navigation Bar Header */}
+      &lt;header className=&quot;glass-nav py-4 px-6 sticky top-0 z-40 shadow-sm backdrop-blur-md relative&quot;&gt;
+        &lt;div className=&quot;max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-3&quot;&gt;
+          &lt;div className=&quot;flex items-center gap-2.5&quot;&gt;
+            &lt;div className=&quot;bg-gradient-to-tr from-indigo-500 to-pink-500 text-white p-2 rounded-2xl shadow-md&quot;&gt;
+              &lt;Rocket className=&quot;w-5 h-5 animate-pulse&quot; /&gt;
+            &lt;/div&gt;
+            &lt;div&gt;
+              &lt;h1 className=&quot;text-xl font-extrabold tracking-tight text-slate-850 flex items-center gap-2 font-display&quot;&gt;
+                Launchpad
+                &lt;span className=&quot;text-[10px] font-black uppercase text-indigo-600 bg-white/70 border border-indigo-100 px-2 py-0.5 rounded-md&quot;&gt;
+                  Competition Edition
+                &lt;/span&gt;
+              &lt;/h1&gt;
+              &lt;p className=&quot;text-[10px] leading-none text-indigo-950/50 font-extrabold tracking-wider mt-0.5 uppercase&quot;&gt;
+                SMART CO-PILOT FOR YOUNG CREATIVE ENTREPRENEURS (11+ YEARS)
+              &lt;/p&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+
+          {activeStep !== &#x27;setup&#x27; &amp;&amp; (
+            &lt;button
+              id=&quot;btn-header-reset&quot;
+              onClick={handleResetSession}
+              className=&quot;bg-white/60 hover:bg-white/80 border border-white text-slate-600 font-bold text-xs px-3.5 py-1.8 rounded-xl transition-all shadow-xs hover:-translate-y-0.5 shrink-0&quot;
+            &gt;
+              Reset Current Workspace
+            &lt;/button&gt;
+          )}
+        &lt;/div&gt;
+      &lt;/header&gt;
+
+      {/* Main Container Area */}
+      &lt;main className=&quot;flex-1 max-w-7xl w-full mx-auto p-5 md:p-8 relative z-10&quot;&gt;
+        {activeStep !== &#x27;setup&#x27; &amp;&amp; (
+          &lt;ProgressDashboard
+            completedSteps={planState.completedSteps}
+            productTitle={planState.productTitle}
+            presetEmoji={getPresetEmoji()}
+            onGoToStep={handleGoToStep}
+            activeStep={activeStep}
+          /&gt;
+        )}
+
+        &lt;AnimatePresence mode=&quot;wait&quot;&gt;
+          {/* STEP: SETUP / ONBOARDING */}
+          {activeStep === &#x27;setup&#x27; &amp;&amp; (
+            &lt;motion.div
+              key=&quot;setup&quot;
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -15 }}
+              className=&quot;space-y-8&quot;
+            &gt;
+              {/* Educational Launch Banner */}
+              &lt;div className=&quot;bg-linear-to-br from-indigo-900 via-indigo-950 to-slate-950 rounded-3xl p-6 md:p-10 text-white relative overflow-hidden shadow-xl&quot;&gt;
+                &lt;div className=&quot;absolute right-0 bottom-0 opacity-10 font-bold text-[180px] -rotate-12 pointer-events-none select-none&quot;&gt;
+                  BIZ
+                &lt;/div&gt;
+                &lt;div className=&quot;relative z-10 max-w-2xl space-y-4&quot;&gt;
+                  &lt;div className=&quot;inline-flex items-center gap-2 bg-indigo-500/25 border border-indigo-400/20 text-indigo-300 font-extrabold text-xs px-3 py-1 rounded-full uppercase tracking-wider&quot;&gt;
+                    &lt;Sparkles className=&quot;w-3.5 h-3.5&quot; /&gt; Fun, Simple 4Ps Guide
+                  &lt;/div&gt;
+                  &lt;h2 className=&quot;text-3xl md:text-5xl font-extrabold tracking-tight text-white leading-tight&quot;&gt;
+                    Design a Winning Marketing Plan!
+                  &lt;/h2&gt;
+                  &lt;p className=&quot;text-xs md:text-base text-indigo-200 leading-relaxed font-semibold&quot;&gt;
+                    Preparing for a business competition or spelling out a school project? A great marketing
+                    plan ensures classmates and judges fall in love with your idea. Let&#x27;s learn
+                    &lt;strong&gt; Market Segmentation, brand positioning, and the famous 4Ps formula &lt;/strong&gt;
+                    step-by-step through play!
+                  &lt;/p&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+
+              {/* Starter Presets Selector Grid */}
+              &lt;div className=&quot;space-y-4.5&quot;&gt;
+                &lt;div className=&quot;flex items-center gap-2 border-b border-indigo-200/30 pb-2&quot;&gt;
+                  &lt;BookOpen className=&quot;w-5.5 h-5.5 text-indigo-600&quot; /&gt;
+                  &lt;h3 className=&quot;text-lg md:text-xl font-extrabold text-slate-850 font-display&quot;&gt;
+                    Option A: Choose a Cool Practice Startup Template
+                  &lt;/h3&gt;
+                &lt;/div&gt;
+                &lt;p className=&quot;text-xs text-indigo-950/60 leading-none font-medium&quot;&gt;
+                  No business idea yet? Pick one of our pre-designed, fun teenager starter ideas!
+                &lt;/p&gt;
+
+                &lt;div className=&quot;grid grid-cols-1 md:grid-cols-2 gap-5 mt-4&quot;&gt;
+                  {PRESETS.map((p) =&gt; (
+                    &lt;button
+                      key={p.key}
+                      id={`preset-card-${p.key}`}
+                      onClick={() =&gt; handleSelectPreset(p)}
+                      className=&quot;text-left glass-card hover:bg-white/60 border border-white/60 hover:border-indigo-400 rounded-3xl p-5 md:p-6 shadow-xs duration-300 transition-all hover:scale-[1.01] hover:shadow-md flex gap-4 items-start relative group outline-hidden&quot;
+                    &gt;
+                      &lt;div className=&quot;text-4xl bg-white/80 backdrop-blur-md border border-white p-2.5 rounded-2xl group-hover:scale-110 transition-transform shrink-0 shadow-xs&quot;&gt;
+                        {p.emoji}
+                      &lt;/div&gt;
+                      &lt;div className=&quot;space-y-1.5&quot;&gt;
+                        &lt;span className=&quot;text-[9px] font-extrabold uppercase text-indigo-700 bg-indigo-500/10 border border-indigo-500/10 px-2.5 py-0.5 rounded-full tracking-wider&quot;&gt;
+                          {p.category}
+                        &lt;/span&gt;
+                        &lt;h4 className=&quot;text-base font-black text-slate-850 group-hover:text-indigo-700 transition-colors font-display&quot;&gt;
+                          {p.title}
+                        &lt;/h4&gt;
+                        &lt;p className=&quot;text-xs text-slate-500 font-medium leading-relaxed&quot;&gt;
+                          {p.description}
+                        &lt;/p&gt;
+                        &lt;span className=&quot;text-[10px] font-extrabold text-indigo-600 flex items-center gap-1.5 mt-2.5&quot;&gt;
+                          Launch Blueprint Workout &lt;ArrowRight className=&quot;w-3.5 h-3.5 animate-pulse&quot; /&gt;
+                        &lt;/span&gt;
+                      &lt;/div&gt;
+                    &lt;/button&gt;
+                  ))}
+                &lt;/div&gt;
+              &lt;/div&gt;
+
+              {/* Custom Business Form Segment */}
+              &lt;div className=&quot;glass-card rounded-3xl p-6 md:p-8 shadow-sm border border-white/60 space-y-5&quot;&gt;
+                &lt;div className=&quot;flex items-center gap-2 border-b border-indigo-200/30 pb-3&quot;&gt;
+                  &lt;Compass className=&quot;w-5.5 h-5.5 text-indigo-600&quot; /&gt;
+                  &lt;h3 className=&quot;text-lg md:text-xl font-extrabold text-slate-850 font-display&quot;&gt;
+                    Option B: Enter your own Original Business Idea
+                  &lt;/h3&gt;
+                &lt;/div&gt;
+                &lt;p className=&quot;text-xs text-slate-500 mt-1 font-medium&quot;&gt;
+                  Competing with an existing business proposal or custom school team project? Draft your secrets below!
+                &lt;/p&gt;
+
+                &lt;div className=&quot;grid grid-cols-1 md:grid-cols-12 gap-5 mt-4&quot;&gt;
+                  {/* Left input tags */}
+                  &lt;div className=&quot;md:col-span-8 space-y-4&quot;&gt;
+                    &lt;div&gt;
+                      &lt;label className=&quot;block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1.5&quot;&gt;
+                        Product Brand Name:
+                      &lt;/label&gt;
+                      &lt;input
+                        id=&quot;input-custom-title&quot;
+                        type=&quot;text&quot;
+                        value={customTitle}
+                        onChange={(e) =&gt; setCustomTitle(e.target.value)}
+                        placeholder=&quot;e.g. Eco-Spark Bubble Tea, glow safety shoelaces...&quot;
+                        className=&quot;w-full glass-input focus:bg-white/80 rounded-xl px-4 py-2.5 text-sm font-semibold outline-hidden transition-all text-slate-800&quot;
+                      /&gt;
+                    &lt;/div&gt;
+
+                    &lt;div&gt;
+                      &lt;label className=&quot;block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1.5&quot;&gt;
+                        Briefly list what makes it special (Elevator Pitch):
+                      &lt;/label&gt;
+                      &lt;textarea
+                        id=&quot;input-custom-desc&quot;
+                        rows={3}
+                        value={customDesc}
+                        onChange={(e) =&gt; setCustomDesc(e.target.value)}
+                        placeholder=&quot;e.g. Organic, non-plastic bubble teas served in custom-designed colorful water flasks that friends can reuse forever!&quot;
+                        className=&quot;w-full glass-input focus:bg-white/80 rounded-xl px-4 py-2.5 text-sm font-semibold outline-hidden transition-all text-slate-800 resize-none&quot;
+                      /&gt;
+                    &lt;/div&gt;
+                  &lt;/div&gt;
+
+                  {/* Sidebar quick assist tag info */}
+                  &lt;div className=&quot;md:col-span-4 bg-indigo-500/5 rounded-2xl p-4.5 border border-indigo-500/10 flex flex-col justify-between&quot;&gt;
+                    &lt;div&gt;
+                      &lt;h5 className=&quot;text-xs font-bold text-indigo-900 uppercase flex items-center gap-1.5&quot;&gt;
+                        &lt;AlertCircle className=&quot;w-4 h-4 text-indigo-500&quot; /&gt; Custom Builder Specs
+                      &lt;/h5&gt;
+                      &lt;p className=&quot;text-[11px] text-indigo-950/70 leading-relaxed font-semibold mt-2&quot;&gt;
+                        Enter your product name and unique concept pitch, and then click the rocket to lock-in your
+                        workbook space.
+                      &lt;/p&gt;
+                    &lt;/div&gt;
+
+                    &lt;button
+                      id=&quot;btn-custom-launch&quot;
+                      type=&quot;button&quot;
+                      disabled={!customTitle.trim()}
+                      onClick={handleLaunchCustomIdea}
+                      className={`w-full font-black text-xs py-3 rounded-xl shadow-md transition-all flex items-center justify-center gap-1.5 ${
+                        customTitle.trim()
+                          ? &#x27;bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-700 hover:to-indigo-800 text-white hover:scale-[1.02] cursor-pointer&#x27;
+                          : &#x27;bg-white/30 text-slate-400 cursor-not-allowed border border-white/20&#x27;
+                      }`}
+                    &gt;
+                      &lt;Rocket className=&quot;w-4 h-4&quot; /&gt; Rocket Launch Idea!
+                    &lt;/button&gt;
+                  &lt;/div&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+            &lt;/motion.div&gt;
+          )}
+
+          {/* STEP: TARGET HERO MODULE */}
+          {activeStep === &#x27;segmentation&#x27; &amp;&amp; (
+            &lt;motion.div
+              key=&quot;segmentation&quot;
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -20 }}
+            &gt;
+              &lt;TargetHeroModule
+                initialData={planState.segmentation}
+                preset={activePreset}
+                onSave={handleSaveSegmentation}
+                onNext={() =&gt; handleCommitStep(&#x27;segmentation&#x27;, &#x27;positioning&#x27;)}
+              /&gt;
+            &lt;/motion.div&gt;
+          )}
+
+          {/* STEP: BRAND POSITIONING */}
+          {activeStep === &#x27;positioning&#x27; &amp;&amp; (
+            &lt;motion.div
+              key=&quot;positioning&quot;
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -20 }}
+            &gt;
+              &lt;PositioningModule
+                initialData={planState.positioning}
+                preset={activePreset}
+                onSave={handleSavePositioning}
+                onNext={() =&gt; handleCommitStep(&#x27;positioning&#x27;, &#x27;product&#x27;)}
+                heroName={planState.segmentation.heroName}
+              /&gt;
+            &lt;/motion.div&gt;
+          )}
+
+          {/* STEPS FOR 4PS COMPILER (PRODUCT, PRICING, PLACE, PROMOTION) */}
+          {[&#x27;product&#x27;, &#x27;pricing&#x27;, &#x27;place&#x27;, &#x27;promotion&#x27;].includes(activeStep) &amp;&amp; (
+            &lt;motion.div
+              key=&quot;fourps&quot;
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -20 }}
+            &gt;
+              &lt;FourPsModule
+                initialData={planState.fourPs}
+                preset={activePreset}
+                productTitle={planState.productTitle || activePreset?.title}
+                productDescription={planState.productDescription || activePreset?.description}
+                onSave={handleSaveFourPs}
+                activeP={
+                  activeStep === &#x27;product&#x27;
+                    ? &#x27;product&#x27;
+                    : activeStep === &#x27;pricing&#x27;
+                    ? &#x27;pricing&#x27;
+                    : activeStep === &#x27;place&#x27;
+                    ? &#x27;place&#x27;
+                    : &#x27;promotion&#x27;
+                }
+                onGoToP={(p) =&gt; {
+                  // Advance or step inside 4Ps limits
+                  const nextKey =
+                    p === &#x27;product&#x27;
+                      ? &#x27;product&#x27;
+                      : p === &#x27;pricing&#x27;
+                      ? &#x27;pricing&#x27;
+                      : p === &#x27;place&#x27;
+                      ? &#x27;place&#x27;
+                      : &#x27;promotion&#x27;;
+                  setActiveStep(nextKey);
+                }}
+                onNext={() =&gt; {
+                  // If on final promotion step, commit 4Ps and go to poster
+                  if (activeStep === &#x27;promotion&#x27;) {
+                    handleCommitStep(&#x27;promotion&#x27;, &#x27;poster&#x27;);
+                  } else {
+                    // Step mapping helper inside 4Ps tabs
+                    const sequence = [&#x27;product&#x27;, &#x27;pricing&#x27;, &#x27;place&#x27;, &#x27;promotion&#x27;];
+                    const curIndex = sequence.indexOf(activeStep);
+                    handleCommitStep(activeStep, sequence[curIndex + 1]);
+                  }
+                }}
+              /&gt;
+            &lt;/motion.div&gt;
+          )}
+
+          {/* STEP: POSTER PRESENTATION CHECK */}
+          {activeStep === &#x27;poster&#x27; &amp;&amp; (
+            &lt;motion.div
+              key=&quot;poster&quot;
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+            &gt;
+              &lt;FinalPoster
+                plan={planState}
+                onReset={handleResetSession}
+                presetEmoji={getPresetEmoji()}
+              /&gt;
+            &lt;/motion.div&gt;
+          )}
+        &lt;/AnimatePresence&gt;
+      &lt;/main&gt;
+
+      {/* Persistent Page-Footer */}
+      &lt;footer className=&quot;bg-white border-t-2 border-slate-100 py-5 text-center mt-12&quot;&gt;
+        &lt;p className=&quot;text-xs text-slate-400 font-bold uppercase tracking-wider&quot;&gt;
+          🏆 Launchpad Biz Kid Academy • Designed with ❤️ for School Entrepreneurship Fairs
+        &lt;/p&gt;
+      &lt;/footer&gt;
+    &lt;/div&gt;
+  );
+}
+</pre>
+<hr><h2>package.json</h2><pre>{
+  &quot;name&quot;: &quot;react-example&quot;,
+  &quot;private&quot;: true,
+  &quot;version&quot;: &quot;0.0.0&quot;,
+  &quot;type&quot;: &quot;module&quot;,
+  &quot;scripts&quot;: {
+    &quot;dev&quot;: &quot;tsx server.ts&quot;,
+    &quot;build&quot;: &quot;vite build &amp;&amp; esbuild server.ts --bundle --platform=node --format=cjs --packages=external --sourcemap --outfile=dist/server.cjs&quot;,
+    &quot;start&quot;: &quot;node dist/server.cjs&quot;,
+    &quot;preview&quot;: &quot;vite preview&quot;,
+    &quot;clean&quot;: &quot;rm -rf dist server.js&quot;,
+    &quot;lint&quot;: &quot;tsc --noEmit&quot;
+  },
+  &quot;dependencies&quot;: {
+    &quot;@google/genai&quot;: &quot;^2.4.0&quot;,
+    &quot;@tailwindcss/vite&quot;: &quot;^4.1.14&quot;,
+    &quot;@vitejs/plugin-react&quot;: &quot;^5.0.4&quot;,
+    &quot;lucide-react&quot;: &quot;^0.546.0&quot;,
+    &quot;react&quot;: &quot;^19.0.1&quot;,
+    &quot;react-dom&quot;: &quot;^19.0.1&quot;,
+    &quot;vite&quot;: &quot;^6.2.3&quot;,
+    &quot;express&quot;: &quot;^4.21.2&quot;,
+    &quot;dotenv&quot;: &quot;^17.2.3&quot;,
+    &quot;motion&quot;: &quot;^12.23.24&quot;
+  },
+  &quot;devDependencies&quot;: {
+    &quot;@types/node&quot;: &quot;^22.14.0&quot;,
+    &quot;autoprefixer&quot;: &quot;^10.4.21&quot;,
+    &quot;esbuild&quot;: &quot;^0.25.0&quot;,
+    &quot;tailwindcss&quot;: &quot;^4.1.14&quot;,
+    &quot;tsx&quot;: &quot;^4.21.0&quot;,
+    &quot;typescript&quot;: &quot;~5.8.2&quot;,
+    &quot;vite&quot;: &quot;^6.2.3&quot;,
+    &quot;@types/express&quot;: &quot;^4.17.21&quot;
+  }
+}
+</pre>
+<hr><h2>.gitignore</h2><pre>node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+</pre>
+<hr><h2>src/index.css</h2><pre>@import url(&#x27;https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&amp;family=Space+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap&#x27;);
+@import &quot;tailwindcss&quot;;
+
+@theme {
+  --font-sans: &quot;Outfit&quot;, ui-sans-serif, system-ui, sans-serif;
+  --font-display: &quot;Space Grotesk&quot;, sans-serif;
+  --font-mono: &quot;JetBrains Mono&quot;, monospace;
+  
+  --color-glass-white: rgba(255, 255, 255, 0.45);
+  --color-glass-border: rgba(255, 255, 255, 0.45);
+}
+
+@utility glass-card {
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.08);
+}
+
+@utility glass-card-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.08);
+}
+
+@utility glass-card-hover-active {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.12);
+  transform: translateY(-2px);
+}
+
+@utility glass-input {
+  background: rgba(255, 255, 255, 0.52);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  transition: all 0.20s ease-in-out;
+}
+
+@utility glass-panel {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+@utility glass-nav {
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+@keyframes float-slow-1 {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(30px, -50px) scale(1.15);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+}
+
+@keyframes float-slow-2 {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1.05);
+  }
+  50% {
+    transform: translate(-40px, 40px) scale(0.85);
+  }
+}
+
+@keyframes float-slow-3 {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(0.9);
+  }
+  40% {
+    transform: translate(50px, 30px) scale(1.1);
+  }
+}
+
+.animate-float-1 {
+  animation: float-slow-1 25s infinite ease-in-out;
+}
+.animate-float-2 {
+  animation: float-slow-2 30s infinite ease-in-out;
+}
+.animate-float-3 {
+  animation: float-slow-3 20s infinite ease-in-out;
+}
+</pre>
+<hr><h2>.env.example</h2><pre># GEMINI_API_KEY: Required for Gemini AI API calls.
+# AI Studio automatically injects this at runtime from user secrets.
+# Users configure this via the Secrets panel in the AI Studio UI.
+GEMINI_API_KEY=&quot;MY_GEMINI_API_KEY&quot;
+
+# APP_URL: The URL where this applet is hosted.
+# AI Studio automatically injects this at runtime with the Cloud Run service URL.
+# Used for self-referential links, OAuth callbacks, and API endpoints.
+APP_URL=&quot;MY_APP_URL&quot;
+</pre>
+<hr><h2>tsconfig.json</h2><pre>{
+  &quot;compilerOptions&quot;: {
+    &quot;target&quot;: &quot;ES2022&quot;,
+    &quot;experimentalDecorators&quot;: true,
+    &quot;useDefineForClassFields&quot;: false,
+    &quot;module&quot;: &quot;ESNext&quot;,
+    &quot;lib&quot;: [
+      &quot;ES2022&quot;,
+      &quot;DOM&quot;,
+      &quot;DOM.Iterable&quot;
+    ],
+    &quot;skipLibCheck&quot;: true,
+    &quot;moduleResolution&quot;: &quot;bundler&quot;,
+    &quot;isolatedModules&quot;: true,
+    &quot;moduleDetection&quot;: &quot;force&quot;,
+    &quot;allowJs&quot;: true,
+    &quot;jsx&quot;: &quot;react-jsx&quot;,
+    &quot;paths&quot;: {
+      &quot;@/*&quot;: [
+        &quot;./*&quot;
+      ]
+    },
+    &quot;allowImportingTsExtensions&quot;: true,
+    &quot;noEmit&quot;: true
+  }
+}
+</pre>
+<hr><h2>index.html</h2><pre>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot; /&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot; /&gt;
+    &lt;title&gt;My Google AI Studio App&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;div id=&quot;root&quot;&gt;&lt;/div&gt;
+    &lt;script type=&quot;module&quot; src=&quot;/src/main.tsx&quot;&gt;&lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+
+</pre>
+<hr><h2>src/main.tsx</h2><pre>import {StrictMode} from &#x27;react&#x27;;
+import {createRoot} from &#x27;react-dom/client&#x27;;
+import App from &#x27;./App.tsx&#x27;;
+import &#x27;./index.css&#x27;;
+
+createRoot(document.getElementById(&#x27;root&#x27;)!).render(
+  &lt;StrictMode&gt;
+    &lt;App /&gt;
+  &lt;/StrictMode&gt;,
+);
+</pre>
+<hr><h2>vite.config.ts</h2><pre>import tailwindcss from &#x27;@tailwindcss/vite&#x27;;
+import react from &#x27;@vitejs/plugin-react&#x27;;
+import path from &#x27;path&#x27;;
+import {defineConfig} from &#x27;vite&#x27;;
+
+export default defineConfig(() =&gt; {
+  return {
+    plugins: [react(), tailwindcss()],
+    resolve: {
+      alias: {
+        &#x27;@&#x27;: path.resolve(__dirname, &#x27;.&#x27;),
+      },
+    },
+    server: {
+      // HMR is disabled in AI Studio via DISABLE_HMR env var.
+      // Do not modifyâfile watching is disabled to prevent flickering during agent edits.
+      hmr: process.env.DISABLE_HMR !== &#x27;true&#x27;,
+      // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
+      watch: process.env.DISABLE_HMR === &#x27;true&#x27; ? null : {},
+    },
+  };
+});
+</pre>
+<hr><h2>server.ts</h2><pre>import express from &quot;express&quot;;
+import path from &quot;path&quot;;
+import { createServer as createViteServer } from &quot;vite&quot;;
+import { GoogleGenAI, Type } from &quot;@google/genai&quot;;
+import dotenv from &quot;dotenv&quot;;
+
+dotenv.config();
+
+const app = express();
+app.use(express.json());
+
+// Initialize Gemini safely
+let ai: GoogleGenAI | null = null;
+if (process.env.GEMINI_API_KEY) {
+  ai = new GoogleGenAI({
+    apiKey: process.env.GEMINI_API_KEY,
+    httpOptions: {
+      headers: {
+        &#x27;User-Agent&#x27;: &#x27;aistudio-build&#x27;,
+      }
+    }
+  });
+}
+
+// API endpoint for generating product features or packaging
+app.post(&quot;/api/generate&quot;, async (req, res) =&gt; {
+  try {
+    const { productTitle, productDescription, type } = req.body;
+
+    if (!productTitle) {
+      return res.status(400).json({ error: &quot;Product title is required.&quot; });
+    }
+
+    if (!ai) {
+      return res.status(500).json({
+        error: &quot;Gemini API key is not configured. Please add GEMINI_API_KEY in Settings &gt; Secrets.&quot;
+      });
+    }
+
+    if (type === &quot;features&quot;) {
+      const response = await ai.models.generateContent({
+        model: &quot;gemini-3.5-flash&quot;,
+        contents: `Generate 3 awesome, innovative, and fun features for a teen startup product.
+Title: ${productTitle}
+Description: ${productDescription || &quot;&quot;}
+The features should be appealing to middle/high school students, practical yet futuristic.`,
+        config: {
+          responseMimeType: &quot;application/json&quot;,
+          responseSchema: {
+            type: Type.OBJECT,
+            properties: {
+              features: {
+                type: Type.ARRAY,
+                items: { type: Type.STRING },
+                description: &quot;Exactly 3 distinct awesome features or product details.&quot;
+              }
+            },
+            required: [&quot;features&quot;]
+          }
+        }
+      });
+
+      const parsed = JSON.parse(response.text?.trim() || &quot;{}&quot;);
+      return res.json({ features: parsed.features || [] });
+    } else if (type === &quot;packaging&quot;) {
+      const response = await ai.models.generateContent({
+        model: &quot;gemini-3.5-flash&quot;,
+        contents: `Generate a creative, eco-friendly, and cool packaging design idea for a teen startup product.
+Title: ${productTitle}
+Description: ${productDescription || &quot;&quot;}
+The packaging should have a fun name or gimmick that appeals to students and stands out at school. Limit to 15 words or less.`,
+        config: {
+          responseMimeType: &quot;application/json&quot;,
+          responseSchema: {
+            type: Type.OBJECT,
+            properties: {
+              packaging: {
+                type: Type.STRING,
+                description: &quot;Cool eco-friendly packaging description (15 words max).&quot;
+              }
+            },
+            required: [&quot;packaging&quot;]
+          }
+        }
+      });
+
+      const parsed = JSON.parse(response.text?.trim() || &quot;{}&quot;);
+      return res.json({ packaging: parsed.packaging || &quot;&quot; });
+    } else {
+      return res.status(400).json({ error: &quot;Invalid type requested. Must be &#x27;features&#x27; or &#x27;packaging&#x27;.&quot; });
+    }
+  } catch (error: any) {
+    console.error(&quot;Gemini Generation Error:&quot;, error);
+    return res.status(500).json({ error: error.message || &quot;Failed to generate ideas with Gemini.&quot; });
+  }
+});
+
+// Vite middleware or client-side assets serving
+async function setupVite() {
+  if (process.env.NODE_ENV !== &quot;production&quot;) {
+    const vite = await createViteServer({
+      server: { middlewareMode: true },
+      appType: &quot;spa&quot;,
+    });
+    app.use(vite.middlewares);
+  } else {
+    const distPath = path.join(process.cwd(), &#x27;dist&#x27;);
+    app.use(express.static(distPath));
+    app.get(&#x27;*&#x27;, (req, res) =&gt; {
+      res.sendFile(path.join(distPath, &#x27;index.html&#x27;));
+    });
+  }
+
+  const PORT = 3000;
+  app.listen(PORT, &quot;0.0.0.0&quot;, () =&gt; {
+    console.log(`Server running on http://localhost:${PORT}`);
+  });
+}
+
+setupVite().catch((err) =&gt; {
+  console.error(&quot;Failed to boot Express-Vite backend:&quot;, err);
+});
+</pre>
+<hr><h2>README.md</h2><pre>&lt;div align=&quot;center&quot;&gt;
+&lt;img width=&quot;1200&quot; height=&quot;475&quot; alt=&quot;GHBanner&quot; src=&quot;https://ai.google.dev/static/site-assets/images/share-ais-513315318.png&quot; /&gt;
+&lt;/div&gt;
+
+# Run and deploy your AI Studio app
+
+This contains everything you need to run your app locally.
+
+View your app in AI Studio: https://aistudio-preprod.corp.google.com/apps/1ffb1813-5598-49be-90e3-c2d25f87e4e1
+
+## Run Locally
+
+**Prerequisites:**  Node.js
+
+
+1. Install dependencies:
+   `npm install`
+2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
+3. Run the app:
+   `npm run dev`
+</pre>
+</body></html>
